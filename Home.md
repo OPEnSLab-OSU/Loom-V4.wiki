@@ -1,3 +1,4 @@
 # Welcome to the Loom wiki!
 
-## This is still barebones, but development is beginning on better documentation. Refer to the pages on the side as more are added...
+## This is still barebones, but development is beginning on better documentation.
+Current list of wiki pages
