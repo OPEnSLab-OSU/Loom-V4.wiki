@@ -2,12 +2,7 @@ _Author: [Will Richards](https://github.com/WL-Richards)_
 <br>
 
 ## Accessing the Server
-To gain access to manage the pass through servers please talk to [Chet Udell](mailto:udellc@oregonstate.edu) about getting an SSH user on the server. 
-#### MQTT Broker Servers
-| Server | Port | 
-| - | - |
-| opens-alpha.biossys.oregonstate | 1883 | 
-| cas-mosquitto.biossys.oregonstate | 1883 | 
+To gain access to manage the pass through servers please talk to [Chet Udell](mailto:udellc@oregonstate.edu) about getting an SSH user on the server. (FOR OPEnS Only)
 
 ## General Server Configuration
 On the server there are two main programs that we always want running to be able to service connections at any point. These two programs are [Mosquitto](https://mosquitto.org/)and [Node-RED](https://nodered.org/). Mosquitto brokers the MQTT connections from the devices themselves while Node-RED handles the pass through from the MQTT broker to the [MongoDB](https://www.mongodb.com/) database for long-term storage. 
