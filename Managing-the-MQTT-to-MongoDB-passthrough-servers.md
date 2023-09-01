@@ -1,4 +1,3 @@
-# Managing the MQTT to MongoDB passthrough servers
 _Author: [Will Richards](https://github.com/WL-Richards)_
 <br>
 
