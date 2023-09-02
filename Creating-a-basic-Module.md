@@ -172,4 +172,4 @@ void Loom_ExampleModule::package(){
 }
 ```
 
-**That's pretty much it! You now have a basic module capable of reading in data from a designated pin and packaging it up into a JSON document **
+**That's pretty much it! You now have a basic module capable of reading in data from a designated pin and packaging it up into a JSON document**
