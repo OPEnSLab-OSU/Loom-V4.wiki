@@ -1,6 +1,10 @@
-# My menu
-* [Home][home]
-* [Technical documentation][techdocs]
+# Home
+* [Home]
+
+# Getting Started
+
+# Contributing
+* [Hello World Module][techdocs]
 * [User manual][usermanual]
 
 [home]: https://github.com/myproject/wiki/Home
