@@ -24,7 +24,7 @@ bool moduleInitialized = true;
 ```
 
 ### Creating our class
-For this example we will be using the SDI12 sensor module
+For this example we will be using the SDI12 sensor module<br>
 `Loom_SDI12.h`
 ```C 
 #include "Module.h"
@@ -67,7 +67,7 @@ class Loom_SDI12 : public Module{
 
 The code above is a heavily stripped version of the SDI12 library showing only the *loomified* pieces. Here you can see how each of the pieces in implemented in a broader scope before we rebuild it as an example.
 
-Here we have a basic class structure...
+Here we have a basic class structure...<br>
 `Loom_ExampleModule.h`
 ```C
 // Add this line to prevent multiple inclusions of the header file
