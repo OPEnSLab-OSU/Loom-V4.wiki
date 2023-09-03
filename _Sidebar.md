@@ -14,4 +14,4 @@
 [logger]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Utilizing-the-Loom-Logger
 [mqtt-to-mongo]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Managing-the-MQTT-to-MongoDB-passthrough-servers
 [hello-world]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Creating-a-basic-Module
-[git-rules]: #
+[git-rules]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Using-Git
