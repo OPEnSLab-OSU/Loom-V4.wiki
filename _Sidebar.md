@@ -7,7 +7,7 @@
 * [Setting up MQTT to MongoDB][mqtt-to-mongo]
 
 # Contributing
-* [Git Rules][git-rules]
+* [Using Git][git-rules]
 * [Creating a Module][hello-world]
 
 [home]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki
