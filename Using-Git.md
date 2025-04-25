@@ -68,3 +68,5 @@ After giving it a title and any additional information that may be needed to app
 
 
 ### Now you have committed your changes to a new branch and pulled your new changes into main!
+
+> Aside: If your work exists to fix an existing issue, please [include](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) `closes #issue_number` somewhere in your PR. The issue number is listed on the issue page, underneath its name.
