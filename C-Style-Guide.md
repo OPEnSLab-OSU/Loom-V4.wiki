@@ -13,7 +13,7 @@ This document discussed the recommended practices and style for developers using
 
 ### LINKS TO INSPIRING GUIDES
 
-**This guide _will_ be rewritten to accommodate the Loom-V4 library** 
+**This guide _will_ be rewritten to more accurately accommodate the Loom-V4 library** 
 
 https://ntrs.nasa.gov/api/citations/19950022400/downloads/19950022400.pdf
 
