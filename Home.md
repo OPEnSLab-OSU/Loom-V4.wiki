@@ -16,7 +16,7 @@ Refer to the sidebar or below for the current Wiki set!
 * [Creating a Board-Profile] 
 
 # Style Guide
-* [Style Guide Wiki] 
+* [Style Guide Wiki] In-Progress
 
 [home]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki
 [logger]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Utilizing-the-Loom-Logger
