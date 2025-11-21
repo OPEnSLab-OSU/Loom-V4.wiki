@@ -1,4 +1,5 @@
-* [Home][home]
+# The Sidebar :)
+* [home]
 
 # Getting Started
 * [Using The Logger][logger]
