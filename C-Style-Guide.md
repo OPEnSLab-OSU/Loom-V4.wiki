@@ -11,6 +11,30 @@ This document is intended to be referenced for all feature updates and new imple
 
 This document discussed the recommended practices and style for developers using the C/C++ language in the Loom-V4 repository. Guidelines are based on generally recommended software-engineering techniques, conventions, and industry resources from sources such as, the C STYLE GUIDE (NASA), and C++ STYLE GUIDE (GOOGLE). The guide provides preferred solutions to common C and C++ programming issues, illustrated through examples drawn from the Loom library and written in C.  
 
+### TABLE OF CONTENTS
+<ol>
+  <li>
+    <strong>Introduction</strong>
+    <ul>
+      <li>1.1 Purpose</li>
+      <li>1.2 Audience</li>
+      <li>1.3 Approach</li>
+    </ul>
+  </li>
+</ol>
+<ol>
+  <li>
+    <strong>Readability and Maintainability</strong>
+    <ul>
+      <li>2.1 Encapsulation and Information Hiding</li>
+      <li>2.2 White Space</li>
+      <li>2.3 Approach</li>
+    </ul>
+  </li>
+</ol>
+
+TBC Laptops gonna die...
+
 ### LINKS TO INSPIRING GUIDES
 
 **This guide is currently in development and _will_ be rewritten to more accurately represent the Loom-V4 library** 
