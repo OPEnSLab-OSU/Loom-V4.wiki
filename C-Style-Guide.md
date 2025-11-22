@@ -7,10 +7,13 @@ Loom was established in 2019 as the main Arduino library for the OPEnS lab and h
 
 This document is intended to be referenced for all feature updates and new implementations of the Loom-V4 library. It will be reviewed and contributed to by the current Loom software development team, and maintained and followed by future developers.
 
+<br></br>
+
 ### ABSTRACT 
 
 This document discussed the recommended practices and style for developers using the C/C++ language in the Loom-V4 repository. Guidelines are based on generally recommended software-engineering techniques, conventions, and industry resources from sources such as, the C STYLE GUIDE (NASA), and C++ STYLE GUIDE (GOOGLE). The guide provides preferred solutions to common C and C++ programming issues, illustrated through examples drawn from the Loom library and written in C.  
 
+<br></br>
 ### TABLE OF CONTENTS
 
 1. **Introduction**
@@ -21,7 +24,8 @@ This document discussed the recommended practices and style for developers using
 2. **Readability and Maintainability**
    - [2.1 Encapsulation and Information Hiding](#21-encapsulation-and-information-hiding)
    - [2.2 White Space](#22-white-space)
-   - [2.3 Approach](#23-approach)
+   - [2.3 Comments](#23-comments)
+   - [2.4 Meaningful Names](#24-meaningful-names)
 
 3. **Program Organization**
    - [3.1 Program Files](#31-program-files)
@@ -73,12 +77,161 @@ This document discussed the recommended practices and style for developers using
 9. **C Code Examples**
    - TBC
 
-
+<br></br>
 ## INTRODUCTION
  
 ### 1.1 Purpose 
-- The purpose of this document is to provide concrete style guidelines for Loom developers. This style guide will cover topics from naming conventions to data structures, and include the best practices for our embedded framework in specific. 
+The purpose of this document is to provide concrete style guidelines for Loom developers. This style guide will cover topics from naming conventions to data structures, and include the best practices for our embedded framework in specific. 
 
+### 1.2 Audience
+
+TBC
+
+### 1.3 Approach
+
+TBC
+
+<br></br>
+## Readability and Maintainability
+
+### 2.1 Encapsulation and Information Hiding
+TBC
+
+### 2.2 White Space
+TBC
+
+### 2.3 Comments
+TBC
+
+### 2.4 Meaningful Names
+TBC
+
+
+<br></br>
+
+## PROGRAM ORGANIZATION
+
+### 3.1 Program Files
+TBC
+
+### 3.2 README File
+TBC
+
+### 3.3 Standard Libraries
+TBC
+
+### 3.4 Header Files
+TBC 
+
+### 3.5 Modules
+TBC
+
+### 3.6 Makefiles
+TBC
+
+### 3.7 Standard Filename Suffixes
+TBC
+
+
+<br></br>
+## FILE ORGANIZATION
+
+### 4.1 File Prolog
+TBC
+
+### 4.2 Program Algorithm and PDL
+TBC
+
+### 4.3 Include Directive
+TBC
+
+### 4.4 Defines and Typedefs
+TBC
+
+### 4.5 External Data Declarations and Definitions
+TBC
+
+### 4.6 Sequence of Functions
+TBC
+
+<br></br>
+## FUNCTION ORGANIZATION
+
+### 5.1 Function Prologs
+TBC
+
+### 5.2 Function Arguments
+TBC
+
+### 5.3 External Variable Declarations
+TBC
+
+### 5.4 Internal Variable Declarations
+TBC
+
+### 5.5 Statement Paragraphing
+TBC
+
+### 5.6 Return Statement
+TBC
+
+<br></br>
+## DATA TYPES, OPERATORS, AND EXPRESSIONS
+
+### 6.1 Variables
+TBC
+
+### 6.2 Constants
+TBC
+
+### 6.3 Variable Definitions and Declarations
+TBC
+
+### 6.4 Type Conversions and Casts
+TBC
+
+### 6.5 Pointer Types
+TBC
+
+### 6.6 Pointer Conversions
+TBC
+
+### 6.7 Operator Formatting
+TBC
+
+### 6.8 Assignment Operators and Expressions
+TBC
+
+### 6.9 Conditional Expressions
+TBC
+
+### 6.10 Precedence and Order of Evaluation
+
+<br></br>
+## STATEMENT AND CONTROL FLOW
+
+### 7.1 Sequence Statements
+TBC
+
+### 7.2 Selection Control Statements
+TBC
+
+### 7.3 Iteration Control Statements
+TBC
+
+### 7.4 Severe Error and Exception Handling
+TBC
+
+<br></br>
+## PORTABILITY AND PERFORMANCE
+
+### 8.1 Guidelines for Portability
+TBC
+
+### 8.2 Guidelines for Performance
+TBC
+
+<br></br>
 ### LINKS TO INSPIRING GUIDES
 
 **This guide is currently in development and _will_ be rewritten to more accurately represent the Loom-V4 library** 
