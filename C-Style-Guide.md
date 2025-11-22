@@ -12,28 +12,72 @@ This document is intended to be referenced for all feature updates and new imple
 This document discussed the recommended practices and style for developers using the C/C++ language in the Loom-V4 repository. Guidelines are based on generally recommended software-engineering techniques, conventions, and industry resources from sources such as, the C STYLE GUIDE (NASA), and C++ STYLE GUIDE (GOOGLE). The guide provides preferred solutions to common C and C++ programming issues, illustrated through examples drawn from the Loom library and written in C.  
 
 ### TABLE OF CONTENTS
-<ol>
-  <li>
-    <strong>Introduction</strong>
-    <ul>
-      <li>1.1 Purpose</li>
-      <li>1.2 Audience</li>
-      <li>1.3 Approach</li>
-    </ul>
-  </li>
-</ol>
-<ol>
-  <li>
-    <strong>Readability and Maintainability</strong>
-    <ul>
-      <li>2.1 Encapsulation and Information Hiding</li>
-      <li>2.2 White Space</li>
-      <li>2.3 Approach</li>
-    </ul>
-  </li>
-</ol>
 
-TBC Laptops gonna die...
+1. **Introduction**
+   - [1.1 Purpose](#11-purpose)
+   - [1.2 Audience](#12-audience)
+   - [1.3 Approach](#13-approach)
+
+2. **Readability and Maintainability**
+   - [2.1 Encapsulation and Information Hiding](#21-encapsulation-and-information-hiding)
+   - [2.2 White Space](#22-white-space)
+   - [2.3 Approach](#23-approach)
+
+3. **Program Organization**
+   - [3.1 Program Files](#31-program-files)
+   - [3.2 README File](#32-readme-file)
+   - [3.3 Standard Libraries](#33-standard-libraries)
+   - [3.4 Header Files](#34-header-files)
+   - [3.5 Modules](#35-modules)
+   - [3.6 Makefiles](#36-makefiles)
+   - [3.7 Standard Filename Suffixes](#37-standard-filename-suffixes)
+
+4. **File Organization**
+   - [4.1 File Prolog](#41-file-prolog)
+   - [4.2 Program Algorithm and PDL](#42-program-algorithm-and-pdl)
+   - [4.3 Include Directive](#43-include-directive)
+   - [4.4 Defines and Typedefs](#44-defines-and-typedefs)
+   - [4.5 External Data Declarations and Definitions](#45-external-data-declarations-and-definitions)
+   - [4.6 Sequence of Functions](#46-sequence-of-functions)
+
+5. **Function Organization**
+   - [5.1 Function Prologs](#51-function-prologs)
+   - [5.2 Function Arguments](#52-function-arguments)
+   - [5.3 External Variable Declarations](#53-external-variable-declarations)
+   - [5.4 Internal Variable Declarations](#54-internal-variable-declarations)
+   - [5.5 Statement Paragraphing](#55-statement-paragraphing)
+   - [5.6 Return Statement](#56-return-statement)
+
+6. **Data Types, Operators, and Expressions**
+   - [6.1 Variables](#61-variables)
+   - [6.2 Constants](#62-constants)
+   - [6.3 Variable Definitions and Declarations](#63-variable-definitions-and-declarations)
+   - [6.4 Type Conversions and Casts](#64-type-conversions-and-casts)
+   - [6.5 Pointer Types](#65-pointer-types)
+   - [6.6 Pointer Conversions](#66-pointer-conversions)
+   - [6.7 Operator Formatting](#67-operator-formatting)
+   - [6.8 Assignment Operators and Expressions](#68-assingment-operators-and-expressions)
+   - [6.9 Conditional Expressions](#69-conditional-expressions)
+   - [6.10 Precedence and Order of Evaluation](#610-precedence-and-order-of-evaluation)
+
+7. **Statements and Control Flow**
+   - [7.1 Sequence Statements](#71-sequence-statements)
+   - [7.2 Selection Control Statements](#72-selection-control-statements)
+   - [7.3 Iteration Control Statements](#73-iteration-control-statements)
+   - [7.4 Severe Error and Exception Handling](#74-severe-error-and-exception-handling)
+
+8. **Portability and Performance**
+   - [8.1 Guidelines for Portability](#81-guidelines-for-portability)
+   - [8.2 Guidelines for Performance](#82-guidelines-for-performance)
+
+9. **C Code Examples**
+   - TBC
+
+
+## INTRODUCTION
+ 
+### 1.1 Purpose 
+- The purpose of this document is to provide concrete style guidelines for Loom developers. This style guide will cover topics from naming conventions to data structures, and include the best practices for our embedded framework in specific. 
 
 ### LINKS TO INSPIRING GUIDES
 
