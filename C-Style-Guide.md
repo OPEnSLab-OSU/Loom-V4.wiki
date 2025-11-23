@@ -105,8 +105,44 @@ TBC
 TBC
 
 ### 2.4 Meaningful Names
-TBC
+Names should be self explanatory. Meaning your variable names and your function names should clearly reflect what they will be returning or what data they will hold. 
 
+Ex - Bad
+```cpp
+    data[0] = mpu.getAngleX();
+    data[1] = mpu.getAngleY();
+    data[2] = mpu.getAngleZ();
+```
+
+Ex - Good
+```cpp
+    angle[0] = mpu.getAngleX();
+    angle[1] = mpu.getAngleY();
+    angle[2] = mpu.getAngleZ();
+```
+
+
+<br></br>
+<em> It is also important that you attach units to packaged measurements </em>
+
+Ex - Bad
+
+```cpp
+    json["pitch"] = angle[0];
+    json["roll"] = angle[1];
+    json["yaw"] = angle[2]; 
+
+```
+
+Ex - Good
+
+```cpp
+    //pitch, roll, and yaw may be self explanatory for those familiar with the terms, but nice to add extra clarity for those who may work on the code and are not familiar
+    json["roll_deg_x"] = angle[0];
+    json["pitch_deg_y"] = angle[1];
+    json["yaw_deg_z"] = angle[2];
+
+```
 
 <br></br>
 
@@ -119,10 +155,14 @@ TBC
 TBC
 
 ### 3.3 Standard Libraries
-The very first library you include in every example must be <Loom_Manager.h>. 
+TBC
 
 ### 3.4 Header Files
-TBC 
+
+**Example .ino header usage**
+
+
+The very first header you include in every example must be <Loom_Manager.h>. Within this header will be several other headers needed for basic Loom function, such as Module.h, which most if not all sensors inherit from. Therefore, sensor headers must be declared <em> after </em> the manager header. 
 
 ### 3.5 Modules
 TBC
