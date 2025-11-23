@@ -82,13 +82,16 @@ This document discussed the recommended practices and style for developers using
 <br></br>
 ## 1.0 INTRODUCTION
  
+<br></br>
 ### 1.1 Purpose 
 The purpose of this document is to provide concrete style guidelines for Loom developers. This style guide will cover topics from naming conventions to data structures, and include the best practices for Loom's embedded framework. 
 
+<br></br>
 ### 1.2 Audience
 
 This style guide is meant for current and future: developers, capstone students, and users. 
 
+<br></br>
 ### 1.3 Approach
 
 TBC
@@ -96,15 +99,19 @@ TBC
 <br></br>
 ## 2.0 Readability and Maintainability
 
+<br></br>
 ### 2.1 Encapsulation and Information Hiding
 TBC
 
+<br></br>
 ### 2.2 White Space
 TBC
 
+<br></br>
 ### 2.3 Comments
 TBC
 
+<br></br>
 ### 2.4 Meaningful Names
 Names should be self explanatory. Meaning your variable names and your function names should clearly reflect what they will be returning or what data they will hold. 
 
@@ -149,15 +156,19 @@ Ex - Good
 
 ## 3.0 PROGRAM ORGANIZATION
 
+<br></br>
 ### 3.1 Program Files
 In the Loom framework, there is no main.cpp file that we will be using to run all of our code. Instead, we will use Example.ino to assemble our code. Here, you will create the manager object, hypnos object, and sensor objects that we will use for all of our operations. You can see the basic [example code here](#31-example-code) that almost all of our .ino files will look like. 
 
+<br></br>
 ### 3.2 README File
 TBC
 
+<br></br>
 ### 3.3 Standard Libraries
 TBC
 
+<br></br>
 ### 3.4 Header Files
 
 **Example .ino header usage**
@@ -165,12 +176,15 @@ TBC
 
 The very first header you include in every example must be <Loom_Manager.h>. Within this header will be several other headers needed for basic Loom function, such as Module.h, which most if not all sensors inherit from. Therefore, sensor headers must be declared <em> after </em> the manager header. 
 
+<br></br>
 ### 3.5 Modules
 TBC
 
+<br></br>
 ### 3.6 Makefiles
 TBC
 
+<br></br>
 ### 3.7 Standard Filename Suffixes
 TBC
 
@@ -178,98 +192,126 @@ TBC
 <br></br>
 ## 4.0 FILE ORGANIZATION
 
+<br></br>
 ### 4.1 File Prolog
 TBC
 
+<br></br>
 ### 4.2 Program Algorithm and PDL
 TBC
 
+<br></br>
 ### 4.3 Include Directive
 TBC
 
+<br></br>
 ### 4.4 Defines and Typedefs
 TBC
 
+<br></br>
 ### 4.5 External Data Declarations and Definitions
 TBC
 
+<br></br>
 ### 4.6 Sequence of Functions
 TBC
 
 <br></br>
 ## 5.0 FUNCTION ORGANIZATION
 
+<br></br>
 ### 5.1 Function Prologs
 TBC
 
+<br></br>
 ### 5.2 Function Arguments
 TBC
 
+<br></br>
 ### 5.3 External Variable Declarations
 TBC
 
+<br></br>
 ### 5.4 Internal Variable Declarations
 TBC
 
+<br></br>
 ### 5.5 Statement Paragraphing
 TBC
 
+<br></br>
 ### 5.6 Return Statement
 TBC
 
 <br></br>
 ## 6.0 DATA TYPES, OPERATORS, AND EXPRESSIONS
 
+<br></br>
 ### 6.1 Variables
 TBC
 
+<br></br>
 ### 6.2 Constants
 TBC
 
+<br></br>
 ### 6.3 Variable Definitions and Declarations
 TBC
 
+<br></br>
 ### 6.4 Type Conversions and Casts
 TBC
 
+<br></br>
 ### 6.5 Pointer Types
 TBC
 
+<br></br>
 ### 6.6 Pointer Conversions
 TBC
 
+<br></br>
 ### 6.7 Operator Formatting
 TBC
 
+<br></br>
 ### 6.8 Assignment Operators and Expressions
 TBC
 
+<br></br>
 ### 6.9 Conditional Expressions
 TBC
 
+<br></br>
 ### 6.10 Precedence and Order of Evaluation
 
 <br></br>
 ## 7.0 STATEMENT AND CONTROL FLOW
 
+<br></br>
 ### 7.1 Sequence Statements
 TBC
 
+<br></br>
 ### 7.2 Selection Control Statements
 TBC
 
+<br></br>
 ### 7.3 Iteration Control Statements
 TBC
 
+<br></br>
 ### 7.4 Severe Error and Exception Handling
 TBC
 
 <br></br>
 ## 8.0 PORTABILITY AND PERFORMANCE
 
+<br></br>
 ### 8.1 Guidelines for Portability
 TBC
 
+<br></br>
 ### 8.2 Guidelines for Performance
 TBC
 
