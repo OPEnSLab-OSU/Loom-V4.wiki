@@ -77,7 +77,7 @@ This document discussed the recommended practices and style for developers using
    - [8.2 Guidelines for Performance](#82-guidelines-for-performance)
 
 9. **C Code Examples**
-   - TBC
+   - [3.1 Example Code](#31-example-code)
 
 <br></br>
 ## 1.0 INTRODUCTION
@@ -150,7 +150,7 @@ Ex - Good
 ## 3.0 PROGRAM ORGANIZATION
 
 ### 3.1 Program Files
-TBC
+In the Loom framework, there is no main.cpp file that we will be using to run all of our code. Instead, we will use Example.ino to assemble our code. Here, you will create the manager object, hypnos object, and sensor objects that we will use for all of our operations. You can see the basic [example code here](#31-example-code) that almost all of our .ino files will look like. 
 
 ### 3.2 README File
 TBC
@@ -276,7 +276,58 @@ TBC
 <br></br>
 
 ## 9.0 CODE EXAMPLES
-TBC
+
+<br></br>
+### 3.1 Example Code
+[3.1 Program Files](#31-program-files)
+```cpp
+//Loom manager must be included first in every .ino file. 
+#include <Loom_Manager.h>
+#include <Loom_Hypnos.h>
+//I2C will be the protocol for many sensors, but this path may change if using analog, SPI, Digital, or other type of protocol
+#include <Sensors/I2C/SensorFolder/Loom_Sensor.h>
+
+Manager manager("Device", 1);
+
+// Create a new Hypnos object setting the version to determine the SD Chip select pin
+//Loom_Hypnos(Manager& man, HYPNOS_VERSION version, TIME_ZONE zone, bool use_custom_time = false, bool useSD = true)
+Loom_Hypnos hypnos(manager, HYPNOS_VERSION::V3_3, TIME_ZONE::PST);
+
+SensorClass sensor(manager);
+
+//setup will run each of these exactly once after board is flashed then powered. 
+void setup(){
+
+  // Start the serial interface
+  manager.beginSerial();
+
+  // Enable the hypnos rails
+  hypnos.enable();
+
+  // Initialize the manager
+  manager.initialize();
+
+  // Register the ISR and attach to the interrupt
+  hypnos.registerInterrupt(isrTrigger);
+}
+
+void loop(){
+   // put your main code here, to run repeatedly:
+ 
+   // Measure the data from the sensors
+   manager.measure();
+ 
+   // Package the data into JSON
+   manager.package();
+ 
+   // Print the JSON document to the Serial monitor
+   manager.display_data();
+ 
+   // Wait for 5 seconds
+   manager.pause(5000);
+
+}
+```
 
 <br>
 ### LINKS TO INSPIRING GUIDES
