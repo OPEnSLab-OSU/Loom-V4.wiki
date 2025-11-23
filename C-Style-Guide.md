@@ -14,10 +14,11 @@ This document is intended to be referenced for all feature updates and new imple
 
 This document discussed the recommended practices and style for developers using the C/C++ language in the Loom-V4 repository. Guidelines are based on generally recommended software-engineering techniques, conventions, and industry resources from sources such as, the C STYLE GUIDE (NASA), and C++ STYLE GUIDE (GOOGLE). The guide provides preferred solutions to common C and C++ programming issues, illustrated through examples drawn from the Loom library and written in C.  
 
+[Chapter 1]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Chapter-1
 <br></br>
 ### TABLE OF CONTENTS
 
-1. **Introduction**
+1. **[Introduction](https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Chapter-1)**
    - [1.1 Purpose](#11-purpose)
    - [1.2 Audience](#12-audience)
    - [1.3 Approach](#13-approach)
@@ -79,7 +80,7 @@ This document discussed the recommended practices and style for developers using
    - TBC
 
 <br></br>
-## INTRODUCTION
+## 1.0 INTRODUCTION
  
 ### 1.1 Purpose 
 The purpose of this document is to provide concrete style guidelines for Loom developers. This style guide will cover topics from naming conventions to data structures, and include the best practices for Loom's embedded framework. 
@@ -93,7 +94,7 @@ This style guide is meant for current and future developers, capstone students, 
 TBC
 
 <br></br>
-## Readability and Maintainability
+## 2.0 Readability and Maintainability
 
 ### 2.1 Encapsulation and Information Hiding
 TBC
@@ -146,7 +147,7 @@ Ex - Good
 
 <br></br>
 
-## PROGRAM ORGANIZATION
+## 3.0 PROGRAM ORGANIZATION
 
 ### 3.1 Program Files
 TBC
@@ -175,7 +176,7 @@ TBC
 
 
 <br></br>
-## FILE ORGANIZATION
+## 4.0 FILE ORGANIZATION
 
 ### 4.1 File Prolog
 TBC
@@ -196,7 +197,7 @@ TBC
 TBC
 
 <br></br>
-## FUNCTION ORGANIZATION
+## 5.0 FUNCTION ORGANIZATION
 
 ### 5.1 Function Prologs
 TBC
@@ -217,7 +218,7 @@ TBC
 TBC
 
 <br></br>
-## DATA TYPES, OPERATORS, AND EXPRESSIONS
+## 6.0 DATA TYPES, OPERATORS, AND EXPRESSIONS
 
 ### 6.1 Variables
 TBC
@@ -249,7 +250,7 @@ TBC
 ### 6.10 Precedence and Order of Evaluation
 
 <br></br>
-## STATEMENT AND CONTROL FLOW
+## 7.0 STATEMENT AND CONTROL FLOW
 
 ### 7.1 Sequence Statements
 TBC
@@ -264,7 +265,7 @@ TBC
 TBC
 
 <br></br>
-## PORTABILITY AND PERFORMANCE
+## 8.0 PORTABILITY AND PERFORMANCE
 
 ### 8.1 Guidelines for Portability
 TBC
@@ -273,6 +274,11 @@ TBC
 TBC
 
 <br></br>
+
+## 9.0 CODE EXAMPLES
+TBC
+
+<br>
 ### LINKS TO INSPIRING GUIDES
 
 **This guide is currently in development and _will_ be rewritten to more accurately represent the Loom-V4 library** 
