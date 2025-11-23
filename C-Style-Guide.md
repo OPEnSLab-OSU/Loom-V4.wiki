@@ -87,7 +87,7 @@ The purpose of this document is to provide concrete style guidelines for Loom de
 
 ### 1.2 Audience
 
-This style guide is meant for current and future developers, capstone students, and users. 
+This style guide is meant for current and future: developers, capstone students, and users. 
 
 ### 1.3 Approach
 
