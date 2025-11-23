@@ -1,5 +1,6 @@
 # STYLE GUIDE FOR EMBEDDED PROGRAMMING
 
+<br></br>
 ### FOREWORD
 Loom is an open-source, modular Arduino library developed by the _Openly Published Environmental Sensing (OPEnS) Lab at Oregon State University_. It is designed to help researchers and developers working on low-cost, field-deployable environmental monitoring systems to rapidly prototype and deploy sensor and actuator networks using SAMD21-based microcontrollers (such as the Adafruit Feather M0 series).
 
@@ -81,11 +82,11 @@ This document discussed the recommended practices and style for developers using
 ## INTRODUCTION
  
 ### 1.1 Purpose 
-The purpose of this document is to provide concrete style guidelines for Loom developers. This style guide will cover topics from naming conventions to data structures, and include the best practices for our embedded framework in specific. 
+The purpose of this document is to provide concrete style guidelines for Loom developers. This style guide will cover topics from naming conventions to data structures, and include the best practices for Loom's embedded framework. 
 
 ### 1.2 Audience
 
-TBC
+This style guide is meant for current and future developers, capstone students, and users. 
 
 ### 1.3 Approach
 
@@ -118,7 +119,7 @@ TBC
 TBC
 
 ### 3.3 Standard Libraries
-TBC
+The very first library you include in every example must be <Loom_Manager.h>. 
 
 ### 3.4 Header Files
 TBC 
