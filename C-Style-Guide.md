@@ -18,7 +18,7 @@ This document discussed the recommended practices and style for developers using
 <br></br>
 ### TABLE OF CONTENTS
 
-1. **[Introduction](https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Chapter-1)**
+1. **Introduction**
    - [1.1 Purpose](#11-purpose)
    - [1.2 Audience](#12-audience)
    - [1.3 Approach](#13-approach)
