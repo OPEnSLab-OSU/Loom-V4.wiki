@@ -94,13 +94,17 @@ The purpose of this document is to provide a clear recommended style for writing
 <br></br>
 ### 1.2 Audience
 
-This style guide is meant for current and future: developers, capstone students, and users. 
+This document is intended for developers working on the Loom embedded software for Arduino-based systems, although many of the guidelines also apply to general C development. It assumes that the reader already has a working knowledge of C; and therefore, it is not a “how to program in C” tutorial. Instead, the goal is to present best practices that improve the clarity, reliability, and effectiveness of your C programs. 
 
 <br></br>
 ### 1.3 Approach
 
-TBC
+This document provides guidelines for organizing the content of C programs, files, and functions. It is intended to outline recommended best practices for structuring and placing variables, statements, and comments within an embedded C program. These guidelines aim to promote code that is easy to read, understand, and maintain throughout a software’s lifecycle. 
 
+  - Software engineering principles are discussed and illustrated.
+  - <mark> Key concepts are highlighted. </mark>
+  - Code examples are provided to illustrate best practices
+  - 
 <br></br>
 ## 2.0 Readability and Maintainability
 
