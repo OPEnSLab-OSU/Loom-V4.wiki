@@ -269,7 +269,7 @@ General Function Rules
 <br></br>
 ### 5.1 Function Prologs
 
-Every function should have a function prolog to introduce it. A function prolog is a structured comment that provides meta information about the function. The meta data entailed in the prolog should include the function name, purpose, arguments, return value, and any extraneous notes the function author wishes to make users of the function aware of.
+Every function used should have a function prolog to introduce it. Class methods should have a Prolog in their header files. A function prolog is a structured comment that provides meta information about the function. The meta data entailed in the prolog should include the function name, purpose, arguments, return value, and any extraneous notes the function author wishes to make users of the function aware of.
 
 The function name should be the first item included. Functions that are void or return non-boolean values should be imperative verb phrases describing the function's actions, or a noun phrase. Functions returning booleans may be named in a predicate-clause phrase.
 **Example Function Names:**
@@ -307,12 +307,19 @@ The arguments should be listed, each taking up their own line, documenting the a
  * @note This function does not throw exceptions. It uses output parameters
  *       to report parsing success or failure.
 */
-uint32_t parseForInteger(const std::string& input, bool& isParsed)
+uint32_t parseForInteger(const std::string& input, bool& isParsed);
 ```
 
 <br></br>
 ### 5.2 Function Arguments
-TBC
+Function arguments must always be declared where the function is defined, in the parenthesis directly after the function name. Explanations are not needed at these declarations, as explanations will have already been provided in the function prolog.
+
+**Example:**
+```c++
+uint32_t parseForInteger(const std::string& input, bool& isParsed) {
+  ...
+}
+```
 
 <br></br>
 ### 5.3 External Variable Declarations
