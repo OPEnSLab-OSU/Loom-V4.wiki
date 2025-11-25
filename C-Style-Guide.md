@@ -40,11 +40,9 @@ This document discussed the recommended practices and style for developers using
 
 4. **File Organization**
    - [4.1 File Prolog](#41-file-prolog)
-   - [4.2 Program Algorithm and PDL](#42-program-algorithm-and-pdl)
-   - [4.3 Include Directive](#43-include-directive)
-   - [4.4 Defines and Typedefs](#44-defines-and-typedefs)
-   - [4.5 External Data Declarations and Definitions](#45-external-data-declarations-and-definitions)
-   - [4.6 Sequence of Functions](#46-sequence-of-functions)
+   - [4.2 Include Directive](#42-include-directive)
+   - [4.3 Defines and Typedefs](#43-defines-and-typedefs)
+   - [4.4 Sequence of Functions](#44-sequence-of-functions)
 
 5. **Function Organization**
    - [5.1 Function Prologs](#51-function-prologs)
@@ -192,29 +190,47 @@ TBC
 <br></br>
 ## 4.0 FILE ORGANIZATION
 
+Each source file should follow the same simple structure. This helps everyone read and understand the code quickly. Files should start with a short description, list needed headers, define constants and types, declare external data, and then list functions in a clear order.
+
 <br></br>
 ### 4.1 File Prolog
-TBC
+Each source file should follow the same simple structure. This helps everyone read and understand the code quickly. Files should start with a short description, list needed headers, define constants and types, declare external data, and then list functions in a clear order.
+
+Example:
+```cpp
+/*
+ * Good prolog goes here...
+ */
+```
 
 <br></br>
-### 4.2 Program Algorithm and PDL
-TBC
+### 4.2 Include Directive
+
+Place all `#include` lines immediately after the prolog. If a file directly uses something, it must include that header itself. Do not rely on another header to pull it in “indirectly.” Only include what the file actually needs. This ensures headers can be safely edited or removed without breaking unrelated files.
+
+Include order:
+1. Arduino / standard library headers
+1. Third-party libraries
+1. Project headers
 
 <br></br>
-### 4.3 Include Directive
-TBC
+### 4.3 Defines and Typedefs
+
+After includes, list all constants, macros, and type aliases needed by this file.
+Guidelines:
+- Prefer named constants (constexpr, enums, or simple #define when necessary).
+- Use clear, descriptive names for types and constants.
+- Keep all type and constant definitions at the top of the file so they are easy to find.
+- Avoid macros unless a constant or expression cannot be expressed another way.
+- Do not redefine types or constants that already exist in shared headers—put shared items in a common header instead.
 
 <br></br>
-### 4.4 Defines and Typedefs
-TBC
+### 4.4 Sequence of Functions
 
-<br></br>
-### 4.5 External Data Declarations and Definitions
-TBC
-
-<br></br>
-### 4.6 Sequence of Functions
-TBC
+Order functions in a clear and predictable way:
+- Public functions (called from other files)
+- Internal helper functions (file-scope only)
+- Interrupt handlers, if used
 
 <br></br>
 ## 5.0 FUNCTION ORGANIZATION
