@@ -292,29 +292,27 @@ General Function Rules
 * Function names should be camelCase.
 * Always include a Function Prolog comment with the required components listed below.
 * Only provide comments inside of the functions for difficult to comprehend code that can't be simplified.
-* Functions should be no longer than 100 lines (unless there is no possible way to separate discrete tasks of the function).
+* Functions should generally be less than 100 lines (unless there is no clean way to separate discrete tasks of the function).
 * Functions should address one atomic purpose. Additional purposes in the function should be split into other functions.
+* For function naming, functions that are void or return non-boolean values should be imperative verb phrases describing the function's actions, or a noun phrase. Functions returning booleans may be named in a predicate-clause phrase.
+  * imperative verb phrase examples
+    * obtainNextToken
+    * incrementLineCounter
+  * noun phrase examples
+    * topOfStack
+    * sensorReading
+  * predicate-clause phrase examples
+    * stackIsEmpty
+    * fileIsSaved
 
 <br></br>
 ### 5.1 Function Prologs
 
-Every function used should have a function prolog to introduce it. Class methods should have a Prolog in their header files. A function prolog is a structured comment that provides meta information about the function. The meta data entailed in the prolog should include the function name, purpose, arguments, return value, and any extraneous notes the function author wishes to make users of the function aware of.
+Every function used should have a function prolog to introduce it. Class methods should have a Prolog in their header files. A function prolog is a structured comment that provides meta information about the function. The meta data entailed in the prolog should include the function name, purpose, arguments, return value, and any extraneous notes the function author wishes to make users of the function aware of. Each piece of metadata should use the doxygen tag to label what it is (@brief, @param, @return, @note).
 
-The function name should be the first item included. Functions that are void or return non-boolean values should be imperative verb phrases describing the function's actions, or a noun phrase. Functions returning booleans may be named in a predicate-clause phrase.
-**Example Function Names:**
-* imperative verb phrase
-  * obtainNextToken
-  * incrementLineCounter
-* noun phrase
-  * topOfStack
-  * sensorReading
-* predicate-clause phrase
-  * stackIsEmpty
-  * fileIsSaved
+The prolog should start with a brief descriptive comment of the functions purpose, followed by a more in depth description.
 
-The function name should be followed by a brief descriptive comment of the functions purpose. 
-
-The arguments should be listed, each taking up their own line, documenting the argument name, type, and brief description. It should also be clear whether it's an input argument (used by the function) or an output argument (adjusted in the function, and used outside of the function). Input arguments should fall under an "Input Arguments" section, and output arguments should fall under an "Output Arguments" section. The sections should always be explicitly included, even if the function only uses input arguments, output arguments, or no arguments at all. Additionally, all types and descriptions should start on in the same space after the argument name. The space they match on should be at least 2 spaces away from the last space used by the longest argument.
+The arguments should be listed, each taking up their own line, documenting the argument's I/O, name, type, and brief description. It should also be clear whether it's an input argument (used by the function) or an output argument (adjusted in the function, and used outside of the function). Input arguments should fall under an "Input Arguments" section, and output arguments should fall under an "Output Arguments" section. The sections should always be explicitly included, even if the function only uses input arguments, output arguments, or no arguments at all. Additionally, all arguments should first list an [in] or [out] tag for their input and output type before their name. All types and descriptions should start on in the same space after the argument name. The space they match on should be at least 2 spaces away from the last space used by the longest argument.
 
 **Example**
 ```c++
@@ -328,12 +326,12 @@ The arguments should be listed, each taking up their own line, documenting the a
  * isParsed is set to false and the output value is set to 0.
  *
  * - Input Arguments -
- * @param inputArray  const char* The array of characters to parse.
+ * @param [in] inputArray   const char* The array of characters to parse.
  *
  * - Output Arguments - 
- * @param isParsed    bool Reference to a boolean to measure success of parsing efforts. 
- *                    This variable acts as an additional output that will be set to true on successful
- *                    parsing and false on failure.
+ * @param [out] isParsed    bool Reference to a boolean to measure success of parsing efforts. 
+ *                          This variable acts as an additional output that will be set to true on successful
+ *                          parsing and false on failure.
  *
  * @return uint32_t  the value extracted from the parsing operation completed.
  *
