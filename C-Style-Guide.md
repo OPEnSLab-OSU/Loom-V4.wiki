@@ -262,9 +262,53 @@ Order functions in a clear and predictable way:
 <br></br>
 ## 5.0 FUNCTION ORGANIZATION
 
+General Function Rules
+* Function names should be camelCase.
+* Always include a Function Prolog comment with the required components listed below.
+
 <br></br>
 ### 5.1 Function Prologs
-TBC
+
+Every function should have a function prolog to introduce it. A function prolog is a structured comment that provides meta information about the function. The meta data entailed in the prolog should include the function name, purpose, arguments, return value, and any extraneous notes the function author wishes to make users of the function aware of.
+
+The function name should be the first item included. Functions that are void or return non-boolean values should be imperative verb phrases describing the function's actions, or a noun phrase. Functions returning booleans may be named in a predicate-clause phrase.
+**Example Function Names:**
+* imperative verb phrase
+  * obtainNextToken
+  * incrementLineCounter
+* noun phrase
+  * topOfStack
+  * sensorReading
+* predicate-clause phrase
+  * stackIsEmpty
+  * fileIsSaved
+
+The function name should be followed by a brief descriptive comment of the functions purpose. 
+
+The arguments should be listed, each taking up their own line, documenting the argument name, type, and brief description. If any I/O relates to that argument (like if it's passed by reference and may be modified in the function), explicitly state that after the description of the argument.
+
+**Example**
+```c++
+/**
+ * @brief Parses an unsigned integer from a string.
+ *
+ * This function attempts to convert the given input string into an integer.
+ * If the conversion succeeds, the parsed value is returned and
+ * isParsed is set to true. If the string does not represent a valid integer,
+ * or if the parsed integer cannot fit into the size of a uint32_t,
+ * isParsed is set to false and the output value is set to 0.
+ *
+ * @param input      The string to parse.
+ * @param isParsed   Reference to a boolean that will be set to true on successful
+ *                   parsing and false on failure.
+ *
+ * @return uint32_t  the value extracted from the parsing operation completed.
+ *
+ * @note This function does not throw exceptions. It uses output parameters
+ *       to report parsing success or failure.
+*/
+uint32_t parseForInteger(const std::string& input, bool& isParsed)
+```
 
 <br></br>
 ### 5.2 Function Arguments
