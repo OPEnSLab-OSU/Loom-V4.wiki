@@ -266,7 +266,7 @@ General Function Rules
 * Function names should be camelCase.
 * Always include a Function Prolog comment with the required components listed below.
 * Only provide comments inside of the functions for difficult to comprehend code that can't be simplified.
-* Functions should be no longer than 100 lines.
+* Functions should be no longer than 100 lines (unless there is no possible way to separate discrete tasks of the function).
 * Functions should address one atomic purpose. Additional purposes in the function should be split into other functions.
 
 <br></br>
@@ -393,7 +393,9 @@ uint32_t parseForInteger(const char* inputArray, bool& isParsed)
 
 <br></br>
 ### 5.6 Return Statement
-TBC
+The following rules for return statements must be upheld
+* expressions should only be used in the return statement such that it does not interfere with readability and ease of understanding.
+* Always declare the return type of a function.
 
 <br></br>
 ## 6.0 DATA TYPES, OPERATORS, AND EXPRESSIONS
