@@ -265,6 +265,9 @@ Order functions in a clear and predictable way:
 General Function Rules
 * Function names should be camelCase.
 * Always include a Function Prolog comment with the required components listed below.
+* Only provide comments inside of the functions for difficult to comprehend code that can't be simplified.
+* Functions should be no longer than 100 lines.
+* Functions should address one atomic purpose. Additional purposes in the function should be split into other functions.
 
 <br></br>
 ### 5.1 Function Prologs
@@ -285,7 +288,7 @@ The function name should be the first item included. Functions that are void or 
 
 The function name should be followed by a brief descriptive comment of the functions purpose. 
 
-The arguments should be listed, each taking up their own line, documenting the argument name, type, and brief description. If any I/O relates to that argument (like if it's passed by reference and may be modified in the function), explicitly state that after the description of the argument.
+The arguments should be listed, each taking up their own line, documenting the argument name, type, and brief description. It should also be clear whether it's an input variable (used by the function) or an output variable (adjusted in the function, and used outside of the function). It should be clear what variables are input/output. All variables are assumed input variables unless there is the inclusion of dedicated sections for input and output sections for variables. Input variables should fall under an "Input Variables" section, and output variables should fall under an "Output Variables" section. Additionally, all types and descriptions should start on in the same space after the argument name. The space they match on should be at least 2 spaces away from the last space used by the longest argument.
 
 **Example**
 ```c++
@@ -298,16 +301,20 @@ The arguments should be listed, each taking up their own line, documenting the a
  * or if the parsed integer cannot fit into the size of a uint32_t,
  * isParsed is set to false and the output value is set to 0.
  *
- * @param input      const char* The array of characters to parse.
- * @param isParsed   bool Reference to a boolean that will be set to true on successful
- *                   parsing and false on failure.
+ * - Input Variables -
+ * @param inputArray  const char* The array of characters to parse.
+ *
+ * - Output Variables - 
+ * @param isParsed    bool Reference to a boolean to measure success of parsing efforts. 
+ *                    This variable acts as an additional output that will be set to true on successful
+ *                    parsing and false on failure.
  *
  * @return uint32_t  the value extracted from the parsing operation completed.
  *
  * @note This function does not throw exceptions. It uses output parameters
  *       to report parsing success or failure.
 */
-uint32_t parseForInteger(const char* input, bool& isParsed) {
+uint32_t parseForInteger(const char* inputArray, bool& isParsed) {
 ```
 
 <br></br>
@@ -316,7 +323,7 @@ Function arguments must always be declared where the function is defined, in the
 
 **Example**
 ```c++
-uint32_t parseForInteger(const char* input, bool& isParsed) {
+uint32_t parseForInteger(const char* inputArray, bool& isParsed) {
   ...
 }
 ```
@@ -327,7 +334,7 @@ Declare external variables immediately after the function definition, on the fir
 
 **Example**
 ```c++
-uint32_t parseForInteger(const char* input, bool& isParsed) {
+uint32_t parseForInteger(const char* inputArray, bool& isParsed) {
   extern char* currChar = input;
   ...
 }
@@ -335,7 +342,13 @@ uint32_t parseForInteger(const char* input, bool& isParsed) {
 
 <br></br>
 ### 5.4 Internal Variable Declarations
-TBC
+Internal (local) variables of the function should be declared after the external variables. Internal variables should follow the following rules:
+* All internal variables should be aligned on the same space
+* Declare each internal variable on a separate line
+* Only leave explanatory comments on variables that are difficult to follow throughout the code
+* Comments on variables must be left on the same line as the variable's declaration
+* If a group of functions uses the same variable or repeat parameter, call that variable/parameter by the same name in each function.
+* Avoid overshadowing variables at higher scopes by naming more locally scoped variables the same name. Different variables in different scopes should have different names.
 
 <br></br>
 ### 5.5 Statement Paragraphing
