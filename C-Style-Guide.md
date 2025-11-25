@@ -104,7 +104,7 @@ This document provides guidelines for organizing the content of C programs, file
   - Software engineering principles are discussed and illustrated.
   - <mark> Key concepts are highlighted. </mark>
   - Code examples are provided to illustrate best practices
-  - 
+
 <br></br>
 ## 2.0 Readability and Maintainability
 
