@@ -82,8 +82,15 @@ This document discussed the recommended practices and style for developers using
  
 <br></br>
 ### 1.1 Purpose 
-The purpose of this document is to provide concrete style guidelines for Loom developers. This style guide will cover topics from naming conventions to data structures, and include the best practices for Loom's embedded framework. 
-
+The purpose of this document is to provide a clear recommended style for writing embedded C programs, where _good style_ is defined as,
+  - Organized 
+  - Easy to Read
+  - Easy to Understand
+  - Safe
+  - Efficient
+  - Maintainable
+  - Portable
+  
 <br></br>
 ### 1.2 Audience
 
