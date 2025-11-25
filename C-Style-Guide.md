@@ -115,7 +115,11 @@ This section outlines the core principles that maximize the readability and main
   - Follow ANSI C standards, when applicable.
 <br></br>
 ### 2.1 Encapsulation and Information Hiding
-TBC
+Encapsulation and information hiding techniques are intended to enhance the readability and maintainability of C code. <mark>Encapsulation means grouping of elements.</mark> You can encapsulate on many different levels.
+  - Organize programs into files (e.g. header files) to build cohesive yet physically separated programs via encapsulation of a single idea. 
+  - Organize files into data sections and function sections
+  - Organize functions into logically related groups within individual files.
+  - Organize data into logical groups (data structures)
 
 <br></br>
 ### 2.2 White Space
