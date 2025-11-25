@@ -352,7 +352,44 @@ Internal (local) variables of the function should be declared after the external
 
 <br></br>
 ### 5.5 Statement Paragraphing
-TBC
+Group related declarations and statements together into logical bunches, called statement paragraphs, separated by blank lines. Additionally, inline comments can be added to explain difficult to understand code (generally, code should be written in a self describing way, such that comments become redundant). Comments explaining variables in a statement paragraph should all be aligned on the same space, at least 2 spaces to the right of the longest variable name. Comments describing complex statement paragraphs should be placed above the statement paragraph, aligned with the first character on the left of the paragraph.
+
+**Example**
+```c++
+uint32_t parseForInteger(const char* inputArray, bool& isParsed) 
+{
+    if (inputArray == nullptr) {
+        isParsed = false;
+        return 0;
+    }
+
+    uint32_t result = 0;
+    bool hasDigits = false;
+
+    for (const char* p = inputArray; *p != '\0'; ++p) {
+
+        // If the character is not a digit, parsing fails
+        if (*p < '0' || *p > '9') {
+            isParsed = false;
+            return 0;
+        }
+
+        hasDigits = true;
+
+        // Accumulate digit while checking for overflow
+        uint32_t digit = static_cast<uint32_t>(*p - '0');
+        if (result > (UINT32_MAX - digit) / 10) {
+            isParsed = false;                              // overflow would occur
+            return 0;
+        }
+
+        result = result * 10 + digit;
+    }
+
+    isParsed = hasDigits;       // must have parsed at least one digit
+    return isParsed ? result : 0;
+}
+```
 
 <br></br>
 ### 5.6 Return Statement
