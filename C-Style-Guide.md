@@ -94,7 +94,7 @@ The purpose of this document is to provide a clear recommended style for writing
 <br></br>
 ### 1.2 Audience
 
-This document is intended for developers working on the Loom embedded software for Arduino-based systems, although many of the guidelines also apply to general C development. It assumes that the reader already has a working knowledge of C; and therefore, it is not a “how to program in C” tutorial. Instead, the goal is to present best practices that improve the clarity, reliability, and effectiveness of your C programs. 
+This document is intended for developers working on the Loom embedded software for Arduino-based systems, although many of the guidelines also apply to general C development. It is assumed that the reader already has a working knowledge of C; and therefore, it is not a “how to program in C” tutorial. Instead, the goal is to present best practices that improve the clarity, reliability, and effectiveness of your C programs. 
 
 <br></br>
 ### 1.3 Approach
@@ -107,7 +107,12 @@ This document provides guidelines for organizing the content of C programs, file
 
 <br></br>
 ## 2.0 Readability and Maintainability
-
+This section outlines the core principles that maximize the readability and maintainability of C programs:
+  - Organize programs with encapsulation and information hiding techniques.
+  - Enhance Readability through the use of white space.
+  - Enhance understanding by adding comments.
+  - Create meaningful names.
+  - Follow ANSI C standards, when applicable.
 <br></br>
 ### 2.1 Encapsulation and Information Hiding
 TBC
