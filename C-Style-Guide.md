@@ -298,8 +298,8 @@ The arguments should be listed, each taking up their own line, documenting the a
  * or if the parsed integer cannot fit into the size of a uint32_t,
  * isParsed is set to false and the output value is set to 0.
  *
- * @param input      The string to parse.
- * @param isParsed   Reference to a boolean that will be set to true on successful
+ * @param input      const char* The array of characters to parse.
+ * @param isParsed   bool Reference to a boolean that will be set to true on successful
  *                   parsing and false on failure.
  *
  * @return uint32_t  the value extracted from the parsing operation completed.
@@ -307,23 +307,31 @@ The arguments should be listed, each taking up their own line, documenting the a
  * @note This function does not throw exceptions. It uses output parameters
  *       to report parsing success or failure.
 */
-uint32_t parseForInteger(const std::string& input, bool& isParsed);
+uint32_t parseForInteger(const char* input, bool& isParsed) {
 ```
 
 <br></br>
 ### 5.2 Function Arguments
 Function arguments must always be declared where the function is defined, in the parenthesis directly after the function name. Explanations are not needed at these declarations, as explanations will have already been provided in the function prolog.
 
-**Example:**
+**Example**
 ```c++
-uint32_t parseForInteger(const std::string& input, bool& isParsed) {
+uint32_t parseForInteger(const char* input, bool& isParsed) {
   ...
 }
 ```
 
 <br></br>
 ### 5.3 External Variable Declarations
-TBC
+Declare external variables immediately after the function definition, on the first lines of the function.
+
+**Example**
+```c++
+uint32_t parseForInteger(const char* input, bool& isParsed) {
+  extern char* currChar = input;
+  ...
+}
+```
 
 <br></br>
 ### 5.4 Internal Variable Declarations
