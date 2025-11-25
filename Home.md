@@ -16,7 +16,7 @@ Refer to the sidebar or below for the current Wiki set!
 * [Creating a Board-Profile] 
 
 # Style Guide
-* [Style Guide Wiki] _In-Progress_
+* [Style Guide] _In-Progress_
 
 # Discontinued Sensors
 * [MPU6050] 
@@ -26,6 +26,6 @@ Refer to the sidebar or below for the current Wiki set!
 [mqtt-to-mongo]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Managing-the-MQTT-to-MongoDB-passthrough-servers
 [hello-world]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Creating-a-basic-Module
 [git-rules]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Using-Git
-[Style Guide Wiki]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/C-Style-Guide
+[Style Guide]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/C-Style-Guide
 [Creating a Board-Profile]: https://github.com/OPEnSLab-OSU/Loom-V4/issues/234
 [MPU6050]: https://github.com/OPEnSLab-OSU/Loom-V4/issues/240
