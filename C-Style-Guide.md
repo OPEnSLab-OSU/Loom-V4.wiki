@@ -156,35 +156,62 @@ Ex - Good
 
 <br></br>
 ### 3.1 Program Files
-In the Loom framework, there is no main.cpp file that we will be using to run all of our code. Instead, we will use Example.ino to assemble our code. Here, you will create the manager object, hypnos object, and sensor objects that we will use for all of our operations. You can see the basic [example code here](#31-example-code) that almost all of our .ino files will look like. 
+In the Loom framework, you will not use a traditional main.cpp file to run your code. Instead, Arduino-style .ino files are used to assemble and execute your program. Within these .ino files, you will create the Manager object, Hypnos object, and any sensor objects required for your deployment.
+You can reference the basic [example code here](#31-example-code), which outlines the general structure that nearly all Loom .ino files follow.
 
 <br></br>
 ### 3.2 README File
-TBC
+The README file is typically used for in-depth walkthroughs of your program structure. It may also contain documentation on design decisions, architectural choices, unresolved issues, or any other context needed to understand how the program works.
 
 <br></br>
 ### 3.3 Standard Libraries
-TBC
+Many commonly used libraries in Loom are included automatically through higher-level wrapper headers such as Loom_Manager.h, Module.h, and core headers like logger.h.
+While there are no mandatory standard libraries for creating new sensors, some should be avoided—most notably the <string> library. Its dynamic allocation behavior can significantly increase memory usage on embedded systems, making it best to avoid unless absolutely necessary.
 
 <br></br>
 ### 3.4 Header Files
 
-**Example .ino header usage**
+The first header included in every .ino must be Loom_Manager.h. This file is a dependency for most other Loom components, including sensor headers. For this reason, all sensor headers should be included after the Manager header.
 
+Within each sensor’s header file, you will typically include an additional hardware-specific library that provides low-level functions for register access, calculations, and device communication. This structure allows rapid prototyping and cleaner separation of hardware logic from Loom’s internal architecture.
 
-The very first header you include in every example must be <Loom_Manager.h>. Within this header will be several other headers needed for basic Loom function, such as Module.h, which most if not all sensors inherit from. Therefore, sensor headers must be declared <em> after </em> the manager header. 
+Loom uses a consistent naming convention for headers:
+Loom_<Name>.h
+Examples include Loom_Manager.h, Loom_MPU6050.h, and others.
 
 <br></br>
 ### 3.5 Modules
-TBC
+Modules—distinct from “module objects” in Loom—contain the classes, functions, constructors, variables, constants, and logic that implement framework features.
+
+Most .cpp files written in Loom will be module files. For sensor modules, these typically include implementations of:
+
+initialize()
+
+measure()
+
+package()
+
+Optional additions may include:
+
+power-up or power-down routines
+
+helper functions for calculations or state management
+
+Modules form the core behavioral logic of Loom.
 
 <br></br>
 ### 3.6 Makefiles
-TBC
+Unlike traditional C++ development, Loom does not require explicit Makefiles. The Arduino IDE handles compilation and dependency management automatically based on the selected board profile.
 
 <br></br>
 ### 3.7 Standard Filename Suffixes
-TBC
+The three file types used most commonly in Loom development are:
+
+.cpp — implementation files
+
+.h — header files
+
+.ino — Arduino sketch files used to assemble the program
 
 
 <br></br>
