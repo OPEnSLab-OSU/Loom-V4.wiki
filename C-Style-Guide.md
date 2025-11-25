@@ -262,25 +262,45 @@ TBC
 <br></br>
 ## 6.0 DATA TYPES, OPERATORS, AND EXPRESSIONS
 
+Use simple, clear types and expressions. Prefer readability and predictability over clever code.
+
 <br></br>
 ### 6.1 Variables
-TBC
+
+- Use clear, descriptive names.  
+- Keep variable scope as small as possible.  
+- Initialize variables when you define them.  
+- Avoid global variables unless necessary.
 
 <br></br>
 ### 6.2 Constants
-TBC
+
+- Use named constants instead of magic numbers.  
+- Keep all constants easy to read and grouped near the top of the file.  
+- Prefer simple constant forms (numeric literals, enums, or macro constants when required).
 
 <br></br>
 ### 6.3 Variable Definitions and Declarations
-TBC
+
+- Define variables close to where they are used.  
+- If a variable is shared between files, declare it with `extern` in a header and define it once in a `.cpp` file.  
+- Do not define the same variable in multiple places.
 
 <br></br>
 ### 6.4 Type Conversions and Casts
-TBC
+
+- Prefer implicit conversions when they are safe and obvious.  
+- When casting is required, use the simplest and clearest form.  
+- Document casts that might lose data or change meaning.  
+- Avoid unnecessary casts.
 
 <br></br>
 ### 6.5 Pointer Types
-TBC
+
+- Use pointers only when needed (e.g., buffers, hardware interfaces).  
+- When working with pointers, check for null before use when appropriate.  
+- Keep pointer arithmetic minimal and easy to understand.  
+- Clearly document ownership when pointers refer to shared or long-lived data.
 
 <br></br>
 ### 6.6 Pointer Conversions
