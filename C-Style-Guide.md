@@ -314,7 +314,7 @@ The function name should be the first item included. Functions that are void or 
 
 The function name should be followed by a brief descriptive comment of the functions purpose. 
 
-The arguments should be listed, each taking up their own line, documenting the argument name, type, and brief description. It should also be clear whether it's an input variable (used by the function) or an output variable (adjusted in the function, and used outside of the function). It should be clear what variables are input/output. All variables are assumed input variables unless there is the inclusion of dedicated sections for input and output sections for variables. Input variables should fall under an "Input Variables" section, and output variables should fall under an "Output Variables" section. Additionally, all types and descriptions should start on in the same space after the argument name. The space they match on should be at least 2 spaces away from the last space used by the longest argument.
+The arguments should be listed, each taking up their own line, documenting the argument name, type, and brief description. It should also be clear whether it's an input argument (used by the function) or an output argument (adjusted in the function, and used outside of the function). Input arguments should fall under an "Input Arguments" section, and output arguments should fall under an "Output Arguments" section. The sections should always be explicitly included, even if the function only uses input arguments, output arguments, or no arguments at all. Additionally, all types and descriptions should start on in the same space after the argument name. The space they match on should be at least 2 spaces away from the last space used by the longest argument.
 
 **Example**
 ```c++
@@ -327,10 +327,10 @@ The arguments should be listed, each taking up their own line, documenting the a
  * or if the parsed integer cannot fit into the size of a uint32_t,
  * isParsed is set to false and the output value is set to 0.
  *
- * - Input Variables -
+ * - Input Arguments -
  * @param inputArray  const char* The array of characters to parse.
  *
- * - Output Variables - 
+ * - Output Arguments - 
  * @param isParsed    bool Reference to a boolean to measure success of parsing efforts. 
  *                    This variable acts as an additional output that will be set to true on successful
  *                    parsing and false on failure.
