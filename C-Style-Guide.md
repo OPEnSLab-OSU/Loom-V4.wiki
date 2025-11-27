@@ -354,7 +354,11 @@ uint32_t parseForInteger(const char* inputArray, bool& isParsed) {
 
 <br></br>
 ### 5.3 External Variable Declarations
-Declare external variables immediately after the function definition, on the first lines of the function.
+External variables (globals defined outside the current function) should generally be declared once at file scope or in a header file, not repeatedly inside individual functions. Most functions should not need to re-declare external variables with extern.
+
+However, a function may include an extern declaration when the author intends to explicitly highlight the function’s dependency on a global variable. This can make those dependencies clearer to readers without requiring them to inspect the entire file.
+
+When used, extern declarations must appear at the top of the function body, before internal variable declarations.
 
 **Example**
 ```c++
@@ -364,9 +368,11 @@ uint32_t parseForInteger(const char* inputArray, bool& isParsed) {
 }
 ```
 
+In general, global state should be minimized. Use extern declarations inside functions sparingly, only when calling attention to a global dependency improves clarity.
+
 <br></br>
 ### 5.4 Internal Variable Declarations
-Internal (local) variables of the function should be declared after the external variables. Internal variables should follow the following rules:
+Internal (local) variables of the function should be declared after the external variables. They should be declared nearby where they are first used (ideally within the same Statement Pragraph). Internal variables should follow the following rules:
 * All internal variables should be aligned on the same space
 * Declare each internal variable on a separate line
 * Only leave explanatory comments on variables that are difficult to follow throughout the code
