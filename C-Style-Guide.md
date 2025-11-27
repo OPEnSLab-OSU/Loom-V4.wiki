@@ -368,7 +368,7 @@ uint32_t parseForInteger(const char* inputArray, bool& isParsed) {
 }
 ```
 
-In general, global state should be minimized. Use extern declarations inside functions sparingly, only when calling attention to a global dependency improves clarity.
+In general, global state externs should be minimized. Use extern declarations inside functions sparingly, only when calling attention to a global dependency improves clarity.
 
 <br></br>
 ### 5.4 Internal Variable Declarations
