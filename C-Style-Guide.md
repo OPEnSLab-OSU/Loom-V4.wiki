@@ -188,11 +188,103 @@ Good spacing enhances the readability between lexical components such as variabl
 
 #### 2.2.3 Indentation
 
-TBC
+Use indentation to show the logical flow of your code. It is important to use consistent indentation throughout the program to achieve optimal readability. <mark><strong>The recommended indentation for blocks is +2 and for expressions is +4.</strong></mark>
+
+**`e.g`**
+```c
+
+for(someLongExpression +
+    anotherLongExpression)
+{
+  printf(" Adding ");
+}
+```
+
 
 ### 2.3 Comments 
+Providing clear comments enhances readability by explaining aspects of the code that are not immediately obvious from the implementation alone. Developer decisions, assumptions, and non-obvious reasoning should be documented so that others can understand _why_ the code was written a particular way. Comments should be used judiciously: rely on clear code whenever possible, and add comments only when the intent, constraint, or rationale cannot be conveyed through the code itself.    
 
-TBC
+This section will discuss the different comment methods recommended for the Loom library.
+- Boxed Comments &ndash; Use for prologs or section seperation.
+- Block Comments &ndash; Use at the beginning of major sections as narrative description for that portion.
+- Short Comments &ndash; Write on the same line as the code or data definition.
+- Inline Comments &ndash; Write on the same level indentation as the code they describe.
+- Doxygen Comments &ndash; Used to translate internal comments to the doxygen. Requires special doxygen symbols.
+
+**`e.g. Boxed Comments`**
+```c
+   /***************************************
+   * FILE NAME                            *
+   *                                      *
+   * PURPOSE                              *
+   *                                      *
+   ***************************************/
+
+   **OR**
+
+   /***************************************
+    FILE NAME                            
+                                        
+    PURPOSE                              
+                                         
+   ***************************************/
+```
+
+**`e.g. Block Comments`**
+```c
+  /*
+  *
+  *
+  */
+
+  **OR**
+
+  /*
+
+  
+  */
+```
+
+**`e.g. Short Comments`**
+```c
+  int count;      /*       number of current cycles */
+  uint_8 maxSPI;  /* Max SCK speed for SPI protocol */
+
+  **OR**
+
+  int count;      // number of current cycles
+  uint_8 maxSPI;  // Max SCK speed for SPI protocol 
+```
+
+**`e.g. Inline Comments`**
+```c
+for (int i = 0; i < length; i++)
+{
+  /* Prints the value at the current index 
+   * of the array for every position                         
+   */
+  printf("arrayValue:%d\n", array[i]);
+}
+
+**OR**
+
+for (int i = 0; i < length; i++)
+{
+  /* Prints the value at the current index 
+    of the array for every position */
+  printf("arrayValue:%d\n", array[i]);
+}
+
+**OR**
+ 
+for (int i = 0; i < length; i++)
+{
+  // Prints the value at the current index 
+  // of the array for every position                         
+  printf("arrayValue:%d\n", array[i]);
+}
+
+```
 
 
 ### 2.4 Meaningful Names
