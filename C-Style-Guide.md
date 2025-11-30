@@ -283,7 +283,228 @@ for (int i = 0; i < length; i++)
   // of the array for every position                         
   printf("arrayValue:%d\n", array[i]);
 }
+```
 
+**`e.g. Doxygen Comments`**
+```c
+
+** Example of Loom_manager.h with Doxygen comments**
+** This does not cover all uses of Doxygen symbols,** 
+** additional methods can be found here. https://www.doxygen.nl/manual/docblocks.html**
+** If Doxygen is highly desired I recommend a seperate repo for dedicated Doxygen comments.**
+
+#ifndef LOOM_MANAGER_H
+#define LOOM_MANAGER_H
+
+#include <ArduinoJson.h>
+#include <vector>
+
+class Module;
+
+/**
+ * @file Loom_Manager.h
+ * @brief Declares the Manager class, the central coordinator for Loom modules.
+ *
+ * @details
+ * The Manager owns the global JSON document, tracks registered modules,
+ * and orchestrates initialization, measurement, packaging, and power
+ * management for all Loom modules in a sketch.
+ */
+
+/**
+ * @class Manager
+ * @brief Central controller for Loom modules and data flow.
+ *
+ * @details
+ * A Manager instance:
+ * - Registers modules (e.g., sensors, radios, loggers).
+ * - Owns a JSON document used to package data.
+ * - Coordinates measurement and packaging phases.
+ * - Manages power-up and power-down for all modules.
+ *
+ * Typical usage:
+ * @code
+ * Manager manager("DeviceName", 1);
+ *
+ * void setup() {
+ *   manager.beginSerial(true);
+ *   manager.registerModule(&sensor);
+ *   manager.initialize();
+ * }
+ *
+ * void loop() {
+ *   manager.measure();
+ *   manager.package();
+ *   manager.display_data();
+ * }
+ * @endcode
+ */
+class Manager
+{
+public:
+  /// Maximum size of the JSON buffer managed by this instance.
+  static constexpr size_t MAX_JSON_SIZE = 1024;
+
+  /**
+   * @brief Construct a new Manager instance.
+   *
+   * @param devName      C-string device name for this manager.
+   * @param instanceNum  Instance number used to distinguish devices.
+   */
+  Manager(const char* devName, uint32_t instanceNum);
+
+  /**
+   * @brief Register a module with the manager.
+   *
+   * @details
+   * The module is stored along with its name. If modules of the same
+   * type are added, the manager appends an address suffix to ensure
+   * uniqueness (e.g., "BME280_1", "BME280_2").
+   *
+   * @param module Pointer to a Module instance that has been constructed
+   *               but not yet initialized.
+   */
+  void registerModule(Module* module);
+
+  /**
+   * @brief Get the underlying JSON document.
+   *
+   * @return Reference to the internal DynamicJsonDocument used for
+   *         packaging data.
+   *
+   * @note
+   * Callers should avoid shrinking the document capacity.
+   */
+  DynamicJsonDocument& getDocument();
+
+  /**
+   * @brief Initialize the serial port for logging and debugging.
+   *
+   * @param waitForSerial If true, block until the serial port is ready
+   *                      or a timeout elapses.
+   */
+  void beginSerial(bool waitForSerial = false);
+
+  /**
+   * @brief Initialize all registered modules.
+   *
+   * @details
+   * Reads the device serial number, then calls initialize() on each
+   * registered module. Sets the internal @c hasInitialized flag so that
+   * subsequent calls to measure() and package() are allowed.
+   */
+  void initialize();
+
+  /**
+   * @brief Trigger a measurement cycle for all modules.
+   *
+   * @details
+   * Calls measure() on each initialized module. If the manager has not
+   * been initialized, an error is logged and no measurements occur.
+   */
+  void measure();
+
+  /**
+   * @brief Package the latest measurements into the JSON document.
+   *
+   * @details
+   * Clears the JSON document, writes device identification and packet
+   * number, then calls package() on each initialized module to add
+   * their data into the "contents" array.
+   */
+  void package();
+
+  /**
+   * @brief Get (or create) the JSON object for a specific module.
+   *
+   * @param moduleName Name used to identify the module in the JSON.
+   * @return JsonObject for the module's "data" field inside the
+   *         contents array.
+   */
+  JsonObject get_data_object(const char* moduleName);
+
+  /**
+   * @brief Power up all registered modules.
+   *
+   * @details
+   * Calls power_up() on each initialized module. If certain modules
+   * (e.g., LTE) require special watchdog handling, this function
+   * disables the watchdog as needed.
+   */
+  void power_up();
+
+  /**
+   * @brief Power down all registered modules.
+   *
+   * @details
+   * Calls power_down() on each initialized module.
+   */
+  void power_down();
+
+  /**
+   * @brief Display all module data and the JSON document over serial.
+   *
+   * @details
+   * Invokes each module's display_data() method, then pretty-prints
+   * the internal JSON document to the logger or Serial.
+   */
+  void display_data();
+
+  /**
+   * @brief Serialize the JSON document into a character buffer.
+   *
+   * @param out Buffer to write the serialized JSON into.
+   *
+   * @pre @c out must have capacity of at least MAX_JSON_SIZE.
+   */
+  void getJSONString(char out[MAX_JSON_SIZE]);
+
+  /**
+   * @brief Pause execution for a specified duration.
+   *
+   * @param ms Milliseconds to wait.
+   *
+   * @note
+   * This temporarily disables the internal timer while waiting.
+   */
+  void pause(uint32_t ms) const;
+
+  /**
+   * @brief Get the device name associated with this manager.
+   *
+   * @return NUL-terminated C-string device name.
+   */
+  const char* get_device_name() const { return deviceName; }
+
+  /**
+   * @brief Get the instance number associated with this manager.
+   *
+   * @return Instance number as a 32-bit unsigned integer.
+   */
+  uint32_t get_instance_num() const { return instanceNumber; }
+
+private:
+  /**
+   * @brief Read and cache the microcontroller's unique serial number.
+   *
+   * @details
+   * Reads a set of device-specific ID registers and converts them into
+   * a hex string stored in @c serial_num.
+   */
+  void read_serial_num();
+
+  char deviceName[100];       ///< Human-readable device name.
+  char serial_num[33];        ///< Hex-encoded device serial number.
+  uint32_t instanceNumber;    ///< Instance number for this device.
+  uint32_t packetNumber = 0;  ///< Incremented for each packaged data frame.
+  bool hasInitialized = false;
+
+  DynamicJsonDocument doc;
+  JsonArray contentsArray;
+  std::vector<std::pair<const char*, Module*>> modules;
+};
+
+#endif // LOOM_MANAGER_H
 ```
 
 
