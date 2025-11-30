@@ -125,11 +125,41 @@ Encapsulation and information hiding techniques are intended to enhance the read
 
 #### 2.1.2 Information Hiding
 <mark><strong>Information Hiding</strong> refers to intentionally controlling the visibility (scope) of program elements.</mark>The scope of functions and variables are often controlled using C constructs. e.g: 
-  - Encapsulating related information in header files then only including those header files when needed. For example, `#include manager.h` would be included only in files whose functions require a manager.
+  - Encapsulating related information in header files then only including those header files when needed. 
+    - For example, `#include <Loom_Manager.h>` would be included only in files whose functions require a manager.
 
 <br></br>
 ### 2.2 White Space
-TBC
+White space encompasses blank lines, spaces, and indentation. Proper use of white space helps readers parse logical units of code, follow control flow, and distinguish between related and unrelated operations. Consistent spacing reduces cognitive load and improves maintainability over the lifetime of a project.
+
+Effective use of white space means applying it deliberately rather than excessively. Overuse can fragment the code and obscure structure just as much as underuse can compress it into something unreadable. Strive for balance: group related lines together, separate major sections with a single blank line, and follow consistent indentation rules to make the program’s logic immediately apparent.
+
+#### 2.2.1 Blank Lines
+Careful use of blank lines between code "paragraphs" greatly improves readability by making the logical structure immediately apparent. Just as if writing an essay, blank lines signal the transition of ideas. The same principles applies within comments and code blocks: blank lines should be used intentionally to separate conceptual units, highlight important steps, and clarify the progression of logic. 
+
+**`E.g`**
+```c
+#include <Loom_manager.h>
+
+#define BAUD_RATE      15000
+#define SCK_SPEED_MHZ  1200000
+
+int main(void)
+{
+
+  Manager manager("manager1");
+
+  while(manager){
+    printf("Name: %s\n", manager.name); 
+  }
+
+  return 0;
+}
+```
+
+#### 2.2.2 Spacing
+
+#### 2.2.3 Indentation
 
 <br></br>
 ### 2.3 Comments
@@ -581,5 +611,7 @@ void loop(){
 **This guide is currently in development and _will_ be rewritten to more accurately represent the Loom-V4 library** 
 
 https://ntrs.nasa.gov/api/citations/19950022400/downloads/19950022400.pdf
+
+https://ntrs.nasa.gov/api/citations/20080039927/downloads/20080039927.pdf
 
 https://google.github.io/styleguide/cppguide.html 
