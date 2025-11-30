@@ -77,11 +77,12 @@ This document discussed the recommended practices and style for developers using
 9. **C Code Examples**
    - [3.1 Example Code](#31-example-code)
 
-<br></br>
+
 ## 1.0 INTRODUCTION
- 
-<br></br>
-### 1.1 Purpose 
+
+
+### 1.1 Purpose
+
 The purpose of this document is to provide a clear recommended style for writing embedded C programs, where _good style_ is defined as,
   - Organized 
   - Easy to Read
@@ -90,14 +91,14 @@ The purpose of this document is to provide a clear recommended style for writing
   - Efficient
   - Maintainable
   - Portable
-  
-<br></br>
-### 1.2 Audience
+
+ 
+### 1.2 Audience 
 
 This document is intended for developers working on the Loom embedded software for Arduino-based systems, although many of the guidelines also apply to general C development. It is assumed that the reader already has a working knowledge of C; and therefore, it is not a “how to program in C” tutorial. Instead, the goal is to present best practices that improve the clarity, reliability, and effectiveness of your C programs. 
 
-<br></br>
-### 1.3 Approach
+
+### 1.3 Approach 
 
 This document provides guidelines for organizing the content of C programs, files, and functions. It is intended to outline recommended best practices for structuring and placing variables, statements, and comments within an embedded C program. These guidelines aim to promote code that is easy to read, understand, and maintain throughout a software’s lifecycle. 
 
@@ -105,7 +106,7 @@ This document provides guidelines for organizing the content of C programs, file
   - <mark> Key concepts are highlighted. </mark>
   - Code examples are provided to illustrate best practices
 
-<br></br>
+
 ## 2.0 Readability and Maintainability
 This section outlines the core principles that maximize the readability and maintainability of C programs:
   - Organize programs with encapsulation and information hiding techniques.
@@ -113,31 +114,38 @@ This section outlines the core principles that maximize the readability and main
   - Enhance understanding by adding comments.
   - Create meaningful names.
   - Follow ANSI C standards, when applicable.
-<br></br>
-### 2.1 Encapsulation and Information Hiding
+
+
+### 2.1 Encapsulation and Information Hiding 
 
 #### 2.1.1 Encapsulation
+
 Encapsulation and information hiding techniques are intended to enhance the readability and maintainability of C code. <mark><strong>Encapsulation</strong> means grouping of elements.</mark> You can encapsulate on many different levels.
   - Organize programs into files (e.g. header files) to build cohesive yet physically separated programs via encapsulation of a single idea. 
   - Organize files into data sections and function sections
   - Organize functions into logically related groups within individual files.
   - Organize data into logical groups (data structures)
 
+
 #### 2.1.2 Information Hiding
+
 <mark><strong>Information Hiding</strong> refers to intentionally controlling the visibility (scope) of program elements.</mark>The scope of functions and variables are often controlled using C constructs. e.g: 
   - Encapsulating related information in header files then only including those header files when needed. 
     - For example, `#include <Loom_Manager.h>` would be included only in files whose functions require a manager.
 
-<br></br>
+
 ### 2.2 White Space
+
 White space encompasses blank lines, spaces, and indentation. Proper use of white space helps readers parse logical units of code, follow control flow, and distinguish between related and unrelated operations. Consistent spacing reduces cognitive load and improves maintainability over the lifetime of a project.
 
 Effective use of white space means applying it deliberately rather than excessively. Overuse can fragment the code and obscure structure just as much as underuse can compress it into something unreadable. Strive for balance: group related lines together, separate major sections with a single blank line, and follow consistent indentation rules to make the program’s logic immediately apparent.
 
+
 #### 2.2.1 Blank Lines
+
 Careful use of blank lines between code "paragraphs" greatly improves readability by making the logical structure immediately apparent. Just as if writing an essay, blank lines signal the transition of ideas. The same principles applies within comments and code blocks: blank lines should be used intentionally to separate conceptual units, highlight important steps, and clarify the progression of logic. 
 
-**`E.g`**
+**`e.g.`**
 ```c
 #include <Loom_manager.h>
 
@@ -157,16 +165,38 @@ int main(void)
 }
 ```
 
+
 #### 2.2.2 Spacing
+Good spacing enhances the readability between lexical components such as variables and operators. The following example will be used to demonstrate a difficult to read and error prone line of code.
+
+**`Good Spacing:`**
+```c
+ *average = total* / *count; /* Compute an average */
+```
+**`Bad Spacing`**
+```c
+ *average=total*/*count; /* Compute an average */
+
+ // Comment will start at the beginning of count (/*) and end at the end of average (*/) leading to compile errors.
+ // This demonstrates an uncommon but very real issue caused by poor spacing. 
+```
+**`Comma Spacing`**
+```c
+ concat(a, b)
+```
+
 
 #### 2.2.3 Indentation
 
-<br></br>
-### 2.3 Comments
 TBC
 
-<br></br>
+### 2.3 Comments 
+
+TBC
+
+
 ### 2.4 Meaningful Names
+
 Names should be self explanatory. Meaning your variable names and your function names should clearly reflect what they will be returning or what data they will hold. 
 
 Ex - Bad
@@ -183,8 +213,6 @@ Ex - Good
     angle[2] = mpu.getAngleZ();
 ```
 
-
-<br></br>
 <em> It is also important that you attach units to packaged measurements </em>
 
 Ex - Bad
@@ -206,7 +234,6 @@ Ex - Good
 
 ```
 
-<br></br>
 
 ## 3.0 PROGRAM ORGANIZATION
 
