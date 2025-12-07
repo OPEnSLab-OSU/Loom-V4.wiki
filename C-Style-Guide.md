@@ -188,15 +188,15 @@ Good spacing enhances the readability between lexical components such as variabl
 
 #### 2.2.3 Indentation
 
-Use indentation to show the logical flow of your code. It is important to use consistent indentation throughout the program to achieve optimal readability. <mark><strong>The recommended indentation for blocks is +2 and for expressions is +4.</strong></mark>
+Use indentation to show the logical flow of your code. It is important to use consistent indentation throughout the program to achieve optimal readability. <mark><strong>The recommended indentation for blocks is +4 and for expressions is +5.</strong></mark>
 
 **`e.g`**
 ```c
 
-for(someLongExpression +
-    anotherLongExpression)
+for (someLongExpression +
+     anotherLongExpression)
 {
-  printf(" Adding ");
+    printf(" Adding ");
 }
 ```
 
