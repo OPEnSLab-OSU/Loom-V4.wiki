@@ -999,7 +999,43 @@ c = (a == b) ? d + f(a) : f(b) - d;
 
 <br></br>
 ### 6.10 Precedence and Order of Evaluation
+Modern C++ (C++17 and later) defines evaluation order more clearly than older C/C++ standards, but **you should still avoid relying on implicit order unless the rules guarantee it**.
 
+C++17 guarantees that certain expressions are evaluated **left-to-right**, including:
+
+- The left-hand side of an assignment is evaluated before the right-hand side.
+- Operands of `&&`, `||`, and `?:` are evaluated in a defined order.
+- The object expression is evaluated before the function call operator `()`.
+
+However, **function argument evaluation order is still unspecified**.
+
+For the full list of rules, refer to  
+**cppreference.com → “Order of Evaluation”**  
+**cppreference.com → “Operator Precedence”**
+
+```cpp
+a[i] = i++;          // C++17 guarantees: a[i] is evaluated before i++
+                     //   Well-defined in C++17 and newer.
+
+int a() { return std::puts("a"); }
+int b() { return std::puts("b"); }
+int c() { return std::puts("c"); }
+ 
+void z(int, int, int) {}
+ 
+int main()
+{
+    z(a(), b(), c());       // all 6 permutations of output are allowed
+    return a() + b() + c(); // all 6 permutations of output are allowed
+}
+
+Possible output:
+b
+c
+a
+c
+a 
+b
 <br></br>
 ## 7.0 STATEMENT AND CONTROL FLOW
 
