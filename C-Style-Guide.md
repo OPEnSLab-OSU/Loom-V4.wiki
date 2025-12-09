@@ -842,11 +842,77 @@ Use simple, clear types and expressions. Prefer readability and predictability o
 
 <br></br>
 ### 6.6 Pointer Conversions
-TBC
+Programs should avoid pointer conversions whenever possible. If you do need to use a pointer conversion consider the following.
+- Use __nullptr__ (not NULL or 0, although 0 is acceptable). Always check if a pointer is nullptr before dereferencing it. If a pointer is nullptr when dereferencing it, the program will likely crash. 
+  ```c
+  Foo* p1 = nullptr;      // preferred
+  Foo* p2 = 0;            // allowed but avoid
+
+  if (i != nullptr) {  
+    *i = 10;              // Checking for nullptr
+  }
+  ```
+- Allocation functions should be __avoided__ in embedded systems. If you must allocate something dynamically always use `malloc` and `sizeof`. Be sure you cast the void* to the correct pointer type. 
+  ```c
+  void* mem = std::malloc(count * sizeof(Packet));
+  if (mem == nullptr) {
+      // handle allocation failure
+  }
+  Packet* pkt = static_cast<Packet*>(mem);
+  ```
+- Pointers can be recast to objects of __smaller size__ and recast back to the __original type__. You must avoid recasting pointers to larger objects. This is typically done for byte views of an object before IO operations.
+  ```c
+  // Good: view a 32-bit value as bytes for I/O
+  std::uint32_t value = 0x12345678;
+  std::uint8_t* bytes =
+      reinterpret_cast<std::uint8_t*>(&value);
+  send_bytes(bytes, sizeof(value));
+
+  // Good: convert back to the original type
+  std::uint32_t* original =
+      reinterpret_cast<std::uint32_t*>(bytes);
+
+  // Bad: reinterpret bytes as a larger / different type
+  std::uint8_t* p = buffer;
+  double* d = reinterpret_cast<double*>(p);   // undefined behavior
+  ```
+- Respect __volatile__ and __const__ objects. Never cast away volatile/const especially for hardware registers to optimize IO, the compiler can reorder and remove them (very bad).
+- Do not recast one pointer type to an unrelated type. 
+  ```c
+  float  f = 1.0f;
+  std::uint32_t* p = reinterpret_cast<std::uint32_t*>(&f);  // undefined
+
+  std::uint32_t bits;
+  std::memcpy(&bits, &f, sizeof(f));                        // defined
+  ```  
 
 <br></br>
 ### 6.7 Operator Formatting
-TBC
+- Do not put space around __primary operators__ ->,., and [].
+  ```c 
+  m->n, m.n, m[i] 
+  ```
+- Do not put space before __parentheses__ following function names. Within those functions do not put space between the expressions and parentheses.
+  ```c
+  myfunc(e, x) {return 0;}
+  ```
+- Do not put spaces between __unary operators__.
+  ```c
+  i++ i-- !a ~b -c *p &d
+  ```
+- Casts are the __exception__. _do put a space between a cast and its operand_.
+  ```c
+  volatile uint32_t* reg = (volatile uint32_t*) GPIOA_BASE;
+  ```
+- Always put space between __assignment operators__.
+  ```c
+  a1 = a2;
+  ```
+- Always put space around __conditional operators__.
+   ```c
+  a1 = (b < a) ? b : a;
+  ```
+- 
 
 <br></br>
 ### 6.8 Assignment Operators and Expressions
