@@ -986,7 +986,7 @@ Could be expressed the following way using conditional expression:
 ```c
 c = (a < b) ? a : b;
 ```
-Some conditional expressions appear less natural and could be better expressed using a statement. If an algorithm can be written in a clear and understandable manner using a conditional expression then it can be recommended to improve the readability and maintainability. Do not use conditional expressions if you can express the algorithm in a more clear and maintainable way without one. 
+Some conditional expressions appear less natural and could be better expressed using a statement. If an algorithm can be written in a clear and understandable manner using a conditional expression then it can be recommended to improve the readability and maintainability. Do not use conditional expressions if you can express the algorithm in a more clear and maintainable way without. 
 
 _Use comments to aid the readability and understanding of conditional expressions_
 ```c
@@ -1013,7 +1013,7 @@ For the full list of rules, refer to
 **cppreference.com → “Order of Evaluation”**  
 **cppreference.com → “Operator Precedence”**
 
-```cpp
+```c
 a[i] = i++;          // C++17 guarantees: a[i] is evaluated before i++
                      //   Well-defined in C++17 and newer.
 
@@ -1036,6 +1036,8 @@ a
 c
 a 
 b
+```
+
 <br></br>
 ## 7.0 STATEMENT AND CONTROL FLOW
 
