@@ -76,7 +76,7 @@ This document discussed the recommended practices and style for developers using
 
 9. **C Code Examples**
    - [3.1 Example Code](#31-example-code)
-
+   - [2.3 Doxygen](#23-doxygen-comments)
 
 ## 1.0 INTRODUCTION
 
@@ -943,6 +943,89 @@ void loop(){
    manager.pause(5000);
 
 }
+```
+
+<br></br>
+### 2.3 Doxygen Comments
+[2.3 Comments](#23-comments)
+```c
+@𝐚𝐮𝐭𝐡𝐨𝐫
+Starts a paragraph where one or more author names may be entered.
+
+@𝐜𝐥𝐚𝐬𝐬 <name> [<header-file>] [<header-name>]
+Indicates that a comment block contains documentation for a class.
+Optionally a header file and a header name can be specified.
+
+@𝐝𝐚𝐭𝐞 <date description>
+Starts a paragraph where one or more dates may be entered.
+
+@𝐝𝐞𝐟𝐠𝐫𝐨𝐮𝐩 <name> <group title>
+Indicates that a comment block contains documentation for a group of classes,
+files, or namespaces.
+
+@𝐞𝐧𝐝𝐥𝐢𝐧𝐤
+Ends a link that is started with the @link command.
+
+@𝐞𝐧𝐮𝐦 <name>
+Indicates that a comment block contains documentation for an enumeration.
+
+@𝐞𝐱𝐚𝐦𝐩𝐥𝐞 <file-name>
+Indicates that a comment block contains documentation for a source code example.
+
+@𝐞𝐱𝐜𝐞𝐩𝐭𝐢𝐨𝐧 <exception-object> <exception description>
+Starts an exception description for an exception object.
+
+@𝐟𝐢𝐥𝐞 [<name>]
+Indicates that a comment block contains documentation for a source or header file.
+
+@𝐟𝐧 <function declaration>
+Indicates that a comment block contains documentation for a function.
+
+@𝐢𝐧𝐜𝐥𝐮𝐝𝐞 <file-name>
+Includes a source file as a block of code.
+
+@𝐢𝐧𝐭𝐞𝐫𝐟𝐚𝐜𝐞 <name>
+Indicates documentation for an interface.
+
+@𝐥𝐢𝐧𝐤 <link-object>
+Creates a link to an object. Must end with @endlink.
+
+@𝐧𝐚𝐦𝐞 <header>
+Turns a comment block into a header definition of a member group.
+
+@𝐧𝐚𝐦𝐞𝐬𝐩𝐚𝐜𝐞 <name>
+Documents a namespace.
+
+@𝐩𝐚𝐜𝐤𝐚𝐠𝐞 <name>
+Documents a Java package.
+
+@𝐩𝐚𝐫𝐚𝐦 <parameter-name> <parameter description>
+Starts a function parameter description.
+
+@𝐫𝐞𝐭𝐮𝐫𝐧 <description>
+Describes a return value.
+
+@𝐫𝐞𝐭𝐯𝐚𝐥 <return value> <description>
+Describes a specific return value.
+
+@𝐬𝐭𝐫𝐮𝐜𝐭 <name> [<header-file>] [<header-name>]
+Documents a struct.
+
+@𝐭𝐞𝐬𝐭 <paragraph>
+Starts a test case description.
+
+@𝐮𝐧𝐢𝐨𝐧 <name> [<header-file>] [<header-name>]
+Documents a union.
+
+@𝐯𝐚𝐫 <variable declaration>
+Documents a variable or enum value.
+
+@𝐯𝐞𝐫𝐬𝐢𝐨𝐧 <version number>
+Starts a paragraph with version strings.
+
+@𝐰𝐚𝐫𝐧𝐢𝐧𝐠 <warning message>
+Starts a paragraph with warning messages.
+
 ```
 
 <br>
