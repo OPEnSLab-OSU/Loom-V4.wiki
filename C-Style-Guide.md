@@ -60,7 +60,7 @@ This document discussed the recommended practices and style for developers using
    - [6.5 Pointer Types](#65-pointer-types)
    - [6.6 Pointer Conversions](#66-pointer-conversions)
    - [6.7 Operator Formatting](#67-operator-formatting)
-   - [6.8 Assignment Operators and Expressions](#68-assingment-operators-and-expressions)
+   - [6.8 Assignment Operators and Expressions](#68-assignment-operators-and-expressions)
    - [6.9 Conditional Expressions](#69-conditional-expressions)
    - [6.10 Precedence and Order of Evaluation](#610-precedence-and-order-of-evaluation)
 
@@ -912,15 +912,90 @@ Programs should avoid pointer conversions whenever possible. If you do need to u
    ```c
   a1 = (b < a) ? b : a;
   ```
-- 
-
+- __Commas__ should have one space (or newline).
+  ```c
+  strcmp(a, b)
+  ```
+- __Semicolons__ should have one space (or newline) after them.
+  ```c
+  for (i = 0; i < n; i++) {return 0;}
+  ```
+- __Other operators__ should generally have one space on either side of the operator.
+  ```c
+  x + y   a < b && b < c
+  ```
+- __Occasionally__ operators may appear with no space between them, but this should be impact readability -- If that is of concern then a space should be used.
+ ```c
+  if ((a < b) && (a1==b1)) {return 0;}
+  ```
+- Use __commas__ sparingly. An appropriate use case would look like...
+  ```c
+  for (i = 0, j = 1; i < 5; i++, j++) ...
+  ```
+- __Always__ parenthesize shifts and mask operations.
+  ```c
+  reg |= (1u << pin);
+  mode = (reg >> 4) & 0x03;
+  reg = (reg & ~(MASK << shift)) | ((value & MASK) << shift);
+  ```
 <br></br>
 ### 6.8 Assignment Operators and Expressions
-TBC
+Both C and C++ are expression languages meaning an assignment statement such as, "a = b" not only produces an assignment but also a value that can be used in a larger context. _It is recommended that you use this vary sparingly in embedded programming._ They often reduce readability, hide side-effects, and make debugging more difficult.
+
+```c
+e.g. Embedded assignment
+Good:
+while ((c = getchar()) != EOF) {
+    statement_1;
+    statement_2;
+    statement_n;
+}
+
+Bad:
+// If statements are used to check conditions not assign variables.
+if ((total = get_total()) == 10)
+    printf("goal achieved\n");
+
+e.g. Non embedded assignment
+Good: 
+int total = get_total();
+if (total == 10) {
+    printf("goal achieved\n");
+}
+
+e.g. Embedded assignment in conditional
+Acceptable:
+// Not recommended unless absolutely necessary.
+if (int total = get_total(); total == 10) {
+    printf("goal achieved\n");
+}
+```
 
 <br></br>
 ### 6.9 Conditional Expressions
-TBC
+In C and C++, conditional expressions allow you to evaluate two or more expressions and assign results.
+```c
+e.g. if else statement 
+
+if (a < b)
+    c = a; 
+else:
+    c = b;
+```
+Could be expressed the following way using conditional expression:
+```c
+c = (a < b) ? a : b;
+```
+Some conditional expressions appear less natural and could be better expressed using a statement. If an algorithm can be written in a clear and understandable manner using a conditional expression then it can be recommended to improve the readability and maintainability. Do not use conditional expressions if you can express the algorithm in a more clear and maintainable way without one. 
+
+_Use comments to aid the readability and understanding of conditional expressions_
+```c
+e.g. Good:
+c = (a < b) ? a : b;  // c = Min(a,b)
+
+e.g Bad:
+c = (a == b) ? d + f(a) : f(b) - d;
+```
 
 <br></br>
 ### 6.10 Precedence and Order of Evaluation
