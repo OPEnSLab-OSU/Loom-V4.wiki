@@ -547,7 +547,7 @@ Ex - Good
 
 ```
 
-### 2.4.1 Naming
+#### 2.4.1 Naming
 
 - Global Definitions use __CAPITALIZATION__
  
@@ -1093,10 +1093,14 @@ Additionally it is important to ensure programs you write are efficient in pract
 
 <br></br>
 ### 8.2 Guidelines for Performance
-TBC
+- For efficiency minimize the number of constructor/destructor calls: this can be done by avoiding local class/struct declarations and instead passing large objects only as references. Use __const reference__ for object that do not need to be modified or reference those that require modification. 
+- Use exceptions in only exceptional circumstances. Do not use exceptions as a way of only returning messages instead they should be used to do something.
+- If performance is not an issue or minuscule, then the code should be written so that it is easy to understand.
+- Minimize redundant I/O operations.
+- Use unary operations when possible.
+- Use struct assignments rather than copying fields individually.
 
 <br></br>
-
 ## 9.0 CODE EXAMPLES
 
 <br></br>
