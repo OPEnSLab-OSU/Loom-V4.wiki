@@ -547,7 +547,26 @@ Ex - Good
 
 ```
 
+### 2.4.1 Naming
 
+- Global Definitions use __CAPITALIZATION__
+ 
+`e.g. #define WATCHDOG_TIMEOUT 1000`
+- Class Definitions use __Single_Caps__
+ 
+`e.g. class Manager`
+- Function Definitions use __camelCase__ or __under_score__
+
+ `e.g. void beginSerial(bool waitForSerial = true)`
+- Variable Definitions use  __camelCase__ or __under_score__
+ 
+`e.g. byte alternativeAddress 0x11`
+
+`e.g. byte default_address`
+
+> _Note:_ The choice to use camelCase or under_score depends on readability and preference.
+
+<br></br>
 ## 3.0 PROGRAM ORGANIZATION
 
 <br></br>
@@ -1059,10 +1078,18 @@ TBC
 
 <br></br>
 ## 8.0 PORTABILITY AND PERFORMANCE
+This section outlines important considerations regarding portability and performance. Before introducing new functionality, developers should determine if they require a new method or a solution already exists. To do this you must be familiar with your code base. 
+
+Additionally it is important to ensure programs you write are efficient in practice. Avoid unnecessary conditions and redundant loops that extend the time in which the program is busy. This requires considering how a program step will interact with the program as a whole.
 
 <br></br>
 ### 8.1 Guidelines for Portability
-TBC
+
+- Use ANSI/ISO C++ whenever available.
+- Give thought to how portability is affected when improving performance.
+- Consider optimizing at the start rather than later down the line. It is much harder to go back and change designs after they are implemented. 
+- Pass in large arguments such as instances of classes, or structs, to functions as const references when arguments do not need to be modified. Pass as reference when they do need to modified. 
+- Place common typedefs in central header files for easier portability and higher precision. 
 
 <br></br>
 ### 8.2 Guidelines for Performance
