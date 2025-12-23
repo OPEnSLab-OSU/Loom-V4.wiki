@@ -100,7 +100,7 @@ This document is intended for developers working on the Loom embedded software f
 
 ### 1.3 Approach 
 
-This document provides guidelines for organizing the content of C programs, files, and functions. It is intended to outline recommended best practices for structuring and placing variables, statements, and comments within an embedded C++ program. These guidelines aim to promote code that is easy to read, understand, and maintain throughout a software’s lifecycle. 
+This document provides guidelines for organizing the content of C++ programs, files, and functions. It is intended to outline recommended best practices for structuring and placing variables, statements, and comments within an embedded C++ program. These guidelines aim to promote code that is easy to read, understand, and maintain throughout a software’s lifecycle. 
 
   - Software engineering principles are discussed and illustrated.
   - <mark> Key concepts are highlighted. </mark>
