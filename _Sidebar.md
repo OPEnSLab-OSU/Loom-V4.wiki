@@ -20,5 +20,5 @@
 [mqtt-to-mongo]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Managing-the-MQTT-to-MongoDB-passthrough-servers
 [hello-world]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Creating-a-basic-Module
 [git-rules]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Using-Git
-[Style Guide Wiki]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/C-Style-Guide
+[Style Guide Wiki]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/C++-Style-Guide
 [Creating a Board-Profile]: https://github.com/OPEnSLab-OSU/Loom-V4/issues/234
