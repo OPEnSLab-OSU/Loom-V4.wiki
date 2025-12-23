@@ -83,7 +83,7 @@ This document discussed the recommended practices and style for developers using
 
 ### 1.1 Purpose
 
-The purpose of this document is to provide a clear recommended style for writing embedded C programs, where _good style_ is defined as,
+The purpose of this document is to provide a clear recommended style for writing embedded C++ programs, where _good style_ is defined as,
   - Organized 
   - Easy to Read
   - Easy to Understand
@@ -95,12 +95,12 @@ The purpose of this document is to provide a clear recommended style for writing
  
 ### 1.2 Audience 
 
-This document is intended for developers working on the Loom embedded software for Arduino-based systems, although many of the guidelines also apply to general C development. It is assumed that the reader already has a working knowledge of C; and therefore, it is not a “how to program in C” tutorial. Instead, the goal is to present best practices that improve the clarity, reliability, and effectiveness of your C programs. 
+This document is intended for developers working on the Loom embedded software for Arduino-based systems, although many of the guidelines also apply to general C++ development. It is assumed that the reader already has a working knowledge of C/C++; and therefore, it is not a “how to program in C++” tutorial. Instead, the goal is to present best practices that improve the clarity, reliability, and effectiveness of your C++ programs. 
 
 
 ### 1.3 Approach 
 
-This document provides guidelines for organizing the content of C programs, files, and functions. It is intended to outline recommended best practices for structuring and placing variables, statements, and comments within an embedded C program. These guidelines aim to promote code that is easy to read, understand, and maintain throughout a software’s lifecycle. 
+This document provides guidelines for organizing the content of C programs, files, and functions. It is intended to outline recommended best practices for structuring and placing variables, statements, and comments within an embedded C++ program. These guidelines aim to promote code that is easy to read, understand, and maintain throughout a software’s lifecycle. 
 
   - Software engineering principles are discussed and illustrated.
   - <mark> Key concepts are highlighted. </mark>
@@ -108,7 +108,7 @@ This document provides guidelines for organizing the content of C programs, file
 
 
 ## 2.0 Readability and Maintainability
-This section outlines the core principles that maximize the readability and maintainability of C programs:
+This section outlines the core principles that maximize the readability and maintainability of C++ programs:
   - Organize programs with encapsulation and information hiding techniques.
   - Enhance Readability through the use of white space.
   - Enhance understanding by adding comments.
@@ -120,7 +120,7 @@ This section outlines the core principles that maximize the readability and main
 
 #### 2.1.1 Encapsulation
 
-Encapsulation and information hiding techniques are intended to enhance the readability and maintainability of C code. <mark><strong>Encapsulation</strong> means grouping of elements.</mark> You can encapsulate on many different levels.
+Encapsulation and information hiding techniques are intended to enhance the readability and maintainability of C++ code. <mark><strong>Encapsulation</strong> means grouping of elements.</mark> You can encapsulate on many different levels.
   - Organize programs into files (e.g. header files) to build cohesive yet physically separated programs via encapsulation of a single idea. 
   - Organize files into data sections and function sections
   - Organize functions into logically related groups within individual files.
@@ -129,7 +129,7 @@ Encapsulation and information hiding techniques are intended to enhance the read
 
 #### 2.1.2 Information Hiding
 
-<mark><strong>Information Hiding</strong> refers to intentionally controlling the visibility (scope) of program elements.</mark>The scope of functions and variables are often controlled using C constructs. e.g: 
+<mark><strong>Information Hiding</strong> refers to intentionally controlling the visibility (scope) of program elements.</mark>The scope of functions and variables are often controlled using C++ constructs. e.g: 
   - Encapsulating related information in header files then only including those header files when needed. 
     - For example, `#include <Loom_Manager.h>` would be included only in files whose functions require a manager.
 
@@ -564,7 +564,7 @@ Ex - Good
 
 `e.g. byte default_address`
 
-> _Note:_ The choice to use camelCase or under_score depends on readability and preference.
+> _Note:_ The choice to use camelCase or under_score depends on readability and preference. Granted it is consistent throughout the program. 
 
 <br></br>
 ## 3.0 PROGRAM ORGANIZATION
@@ -835,6 +835,7 @@ Use simple, clear types and expressions. Prefer readability and predictability o
 - Use named constants instead of magic numbers.  
 - Keep all constants easy to read and grouped near the top of the file.  
 - Prefer simple constant forms (numeric literals, enums, or macro constants when required).
+- Avoid making unnecessary copies of any variable or object, use a const reference to access values without modifications. When mutation is required, explicitly create a copy instead.
 
 <br></br>
 ### 6.3 Variable Definitions and Declarations
@@ -1059,10 +1060,13 @@ b
 
 <br></br>
 ## 7.0 STATEMENT AND CONTROL FLOW
+This section will cover the conditional statements and control flow statements provided by C++. A __statement__ is best used when a computation or decision is too complex for a single expression and must be spread out. Statements provide pieces of logic that the a developer can easily step through and visualize what the program is doing, making it easier to debug and maintain.
 
+Control flow statements allow developers to explicitly direct the order in which code executes, whether conditionally, repeatedly, or by branching paths. When used correctly, a programs logic becomes clearer and traceable, allowing a developer to step through execution and understand the programs state during execution. 
+    
 <br></br>
 ### 7.1 Sequence Statements
-TBC
+
 
 <br></br>
 ### 7.2 Selection Control Statements
@@ -1235,16 +1239,13 @@ Starts a paragraph with version strings.
 
 @𝐰𝐚𝐫𝐧𝐢𝐧𝐠 <warning message>
 Starts a paragraph with warning messages.
-
 ```
 
 <br>
-### LINKS TO INSPIRING GUIDES
-
-**This guide is currently in development and _will_ be rewritten to more accurately represent the Loom-V4 library** 
+### LINKS TO IMPORTANT PAGES
 
 https://ntrs.nasa.gov/api/citations/19950022400/downloads/19950022400.pdf
 
 https://ntrs.nasa.gov/api/citations/20080039927/downloads/20080039927.pdf
 
-https://google.github.io/styleguide/cppguide.html 
+https://cppreference.com/
