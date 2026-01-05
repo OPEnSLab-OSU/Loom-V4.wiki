@@ -12,7 +12,7 @@ This document is intended to be referenced for all feature updates and new imple
 
 ### ABSTRACT 
 
-This document discusses the recommended practices and style for developers using C/C++ in the Loom-V4 repository. Guidelines are based on generally recommended software-engineering techniques, conventions, and industry resources from the _NASA C STYLE GUIDE (NASA 1994), and NASA C++ STYLE GUIDE (NASA 2005)_. The guide provides preferred solutions to common embedded C and C++ programming issues, illustrated through examples primarily drawn from the Loom library and written in C++.  
+This document discusses the recommended practices and style for developers using C/C++ in the Loom-V4 repository. Guidelines are based on generally recommended software-engineering techniques, conventions, and industry resources from the _NASA C STYLE GUIDE (NASA 1994), and NASA C++ STYLE GUIDE (NASA 2005)_. The guide provides preferred solutions to common embedded C and C++ programming issues, illustrated through examples primarily drawn from the Loom library and written in C+... +.  
 
 [Chapter 1]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Chapter-1
 <br></br>
@@ -78,8 +78,8 @@ This document discusses the recommended practices and style for developers using
    - [3.1 Example Code](#31-example-code)
    - [2.3 Doxygen](#23-doxygen-comments)
 
-## 1.0 INTRODUCTION
 
+## 1.0 INTRODUCTION
 
 ### 1.1 Purpose
 
@@ -107,6 +107,7 @@ This document provides guidelines for organizing the content of C++ programs, fi
   - Code examples are provided to illustrate best practices
 
 
+<br></br>
 ## 2.0 Readability and Maintainability
 This section outlines the core principles that maximize the readability and maintainability of C++ programs:
   - Organize programs with encapsulation and information hiding techniques.
@@ -564,7 +565,8 @@ Ex - Good
 
 `e.g. byte default_address`
 
-> _Note:_ The choice to use camelCase or under_score depends on readability and preference. Granted it is consistent throughout the program. 
+> _Note:_ The choice to use camelCase or under_score depends on readability and preference. Granted it remains consistent throughout the program. 
+
 
 <br></br>
 ## 3.0 PROGRAM ORGANIZATION
@@ -673,6 +675,7 @@ Order functions in a clear and predictable way:
 - Public functions (called from other files)
 - Internal helper functions (file-scope only)
 - Interrupt handlers, if used
+
 
 <br></br>
 ## 5.0 FUNCTION ORGANIZATION
@@ -815,6 +818,7 @@ uint32_t parseForInteger(const char* inputArray, bool& isParsed)
 The following rules for return statements must be upheld
 * expressions should only be used in the return statement such that it does not interfere with readability and ease of understanding.
 * Always declare the return type of a function.
+
 
 <br></br>
 ## 6.0 DATA TYPES, OPERATORS, AND EXPRESSIONS
@@ -1058,6 +1062,7 @@ a
 b
 ```
 
+
 <br></br>
 ## 7.0 STATEMENT AND CONTROL FLOW
 This section will cover the conditional statements and control flow statements provided by C++. A __statement__ is best used when a computation or decision is too complex for a single expression and must be spread out. Statements provide pieces of logic that the a developer can easily step through and visualize what the program is doing, making it easier to debug and maintain.
@@ -1066,11 +1071,30 @@ Control flow statements allow developers to explicitly direct the order in which
     
 <br></br>
 ### 7.1 Sequence Statements
+The order of statements is crucial to avoiding undefined behavior. Typically C++ will execute lines from top to bottom but what will occur when there are multiple statements on a single line? It is recommended to write statements on separate lines except when they are within a For loop. 
 
+```c
+e.g. Good
+
+i = 0;
+buffer[i] = data[i]; 
+i++;
+
+i = 0;
+i = i + 1;
+
+e.g. Bad
+
+i = 0;
+buffer[i++] = data[i++]; /* Undefined behavior due to unsequenced modification of I */ 
+
+foo(i++, i++)            /* C++ has an unspecified order of evaluation within function arguments. */
+
+``` 
 
 <br></br>
 ### 7.2 Selection Control Statements
-TBC
+
 
 <br></br>
 ### 7.3 Iteration Control Statements
@@ -1079,6 +1103,7 @@ TBC
 <br></br>
 ### 7.4 Severe Error and Exception Handling
 TBC
+
 
 <br></br>
 ## 8.0 PORTABILITY AND PERFORMANCE
@@ -1103,6 +1128,7 @@ Additionally it is important to ensure programs you write are efficient in pract
 - Minimize redundant I/O operations.
 - Use unary operations when possible.
 - Use struct assignments rather than copying fields individually.
+
 
 <br></br>
 ## 9.0 CODE EXAMPLES
