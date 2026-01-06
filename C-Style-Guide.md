@@ -14,22 +14,21 @@ This document is intended to be referenced for all feature updates and new imple
 
 This document discusses the recommended practices and style for developers using C/C++ in the Loom-V4 repository. Guidelines are based on generally recommended software-engineering techniques, conventions, and industry resources from the _NASA C STYLE GUIDE (NASA 1994), and NASA C++ STYLE GUIDE (NASA 2005)_. The guide provides preferred solutions to common embedded C and C++ programming issues, illustrated through examples primarily drawn from the Loom library and written in C+... +.  
 
-[Chapter 1]: https://github.com/OPEnSLab-OSU/Loom-V4/wiki/Chapter-1
 <br></br>
 ### TABLE OF CONTENTS
 
-1. **Introduction**
+1. **[Introduction](#10-introduction)**
    - [1.1 Purpose](#11-purpose)
    - [1.2 Audience](#12-audience)
    - [1.3 Approach](#13-approach)
 
-2. **Readability and Maintainability**
+2. **[Readability and Maintainability](#20-readability-and-maintainability)**
    - [2.1 Encapsulation and Information Hiding](#21-encapsulation-and-information-hiding)
    - [2.2 White Space](#22-white-space)
    - [2.3 Comments](#23-comments)
    - [2.4 Meaningful Names](#24-meaningful-names)
 
-3. **Program Organization**
+3. **[Program Organization](#30-program-organization)**
    - [3.1 Program Files](#31-program-files)
    - [3.2 README File](#32-readme-file)
    - [3.3 Standard Libraries](#33-standard-libraries)
@@ -38,13 +37,13 @@ This document discusses the recommended practices and style for developers using
    - [3.6 Makefiles](#36-makefiles)
    - [3.7 Standard Filename Suffixes](#37-standard-filename-suffixes)
 
-4. **File Organization**
+4. **[File Organization](#40-file-organization)**
    - [4.1 File Prolog](#41-file-prolog)
    - [4.2 Include Directive](#42-include-directive)
    - [4.3 Defines and Typedefs](#43-defines-and-typedefs)
    - [4.4 Sequence of Functions](#44-sequence-of-functions)
 
-5. **Function Organization**
+5. **[Function Organization](#50-function-organization)**
    - [5.1 Function Prologs](#51-function-prologs)
    - [5.2 Function Arguments](#52-function-arguments)
    - [5.3 External Variable Declarations](#53-external-variable-declarations)
@@ -52,7 +51,7 @@ This document discusses the recommended practices and style for developers using
    - [5.5 Statement Paragraphing](#55-statement-paragraphing)
    - [5.6 Return Statement](#56-return-statement)
 
-6. **Data Types, Operators, and Expressions**
+6. **[Data Types, Operators, and Expressions](#60-data-types-operators-and-expressions)**
    - [6.1 Variables](#61-variables)
    - [6.2 Constants](#62-constants)
    - [6.3 Variable Definitions and Declarations](#63-variable-definitions-and-declarations)
@@ -64,17 +63,17 @@ This document discusses the recommended practices and style for developers using
    - [6.9 Conditional Expressions](#69-conditional-expressions)
    - [6.10 Precedence and Order of Evaluation](#610-precedence-and-order-of-evaluation)
 
-7. **Statements and Control Flow**
+7. **[Statements and Control Flow](#70-statements-and-control-flow)**
    - [7.1 Sequence Statements](#71-sequence-statements)
    - [7.2 Selection Control Statements](#72-selection-control-statements)
    - [7.3 Iteration Control Statements](#73-iteration-control-statements)
    - [7.4 Severe Error and Exception Handling](#74-severe-error-and-exception-handling)
 
-8. **Portability and Performance**
+8. **[Portability and Performance](#80-portability-and-performance)**
    - [8.1 Guidelines for Portability](#81-guidelines-for-portability)
    - [8.2 Guidelines for Performance](#82-guidelines-for-performance)
 
-9. **C Code Examples**
+9. **[C Code Examples](#90-code-examples)**
    - [3.1 Example Code](#31-example-code)
    - [2.3 Doxygen](#23-doxygen-comments)
 
