@@ -16,7 +16,7 @@ Refer to the sidebar or below for the current Wiki set!
 * [Creating a Board-Profile] 
 
 # Style Guide
-* [Style Guide] _In-Progress_
+* [Style Guide]
 
 # Discontinued Sensors
 * [MPU6050] 
