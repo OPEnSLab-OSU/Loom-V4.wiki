@@ -1,7 +1,4 @@
 # Welcome to the Loom Wiki!
-
-## This is still barebones, but development is beginning on better documentation.
-
 Refer to the sidebar or below for the current Wiki set!
 
 # Getting Started
