@@ -9,3 +9,11 @@ The mempool manager, MemPool.hpp, is responsible for all memory pool operations.
 Although static allocation outside the mempool is still possible, it is discouraged for large buffers (greater than 640 bytes). The mempool reserves a substantial portion of SRAM at compile time, so excessive static allocation can quickly exhaust available memory.
 
 For more detailed information: (https://en.wikipedia.org/wiki/Memory_pool)
+
+
+## Demonstration of RAII/RAID Leases
+The following video demonstrates a LoomJsonDocument and automated resource destruction for a lease that has gone out-of-scope. Skip to ~30s for outputs. 
+
+Read more about RAII here, https://en.cppreference.com/cpp/language/raii 
+
+[![Implementation Demonstration](https://img.youtube.com/vi/opJlronoq5A/0.jpg)](https://youtu.be/opJlronoq5A)
