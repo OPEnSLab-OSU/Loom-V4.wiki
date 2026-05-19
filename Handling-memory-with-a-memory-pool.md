@@ -17,3 +17,8 @@ The following video demonstrates a LoomJsonDocument and automated resource destr
 Read more about RAII here, https://en.cppreference.com/cpp/language/raii 
 
 [![Implementation Demonstration](https://img.youtube.com/vi/opJlronoq5A/0.jpg)](https://youtu.be/opJlronoq5A)
+
+## Reliability Tests
+<img width="1083" height="291" alt="image" src="https://github.com/user-attachments/assets/4b1d5f93-d4de-4876-ad1c-75a903c05c87" />
+
+_The above test has been ran for 72 hours with mock sample data and a broken RTC. We use an ArduinoJsonDoc allocated with the mempool to perform the R/W ops._
